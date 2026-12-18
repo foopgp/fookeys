@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Nitrokey 3 in either of its bootloaders: plugging it offers this application.
+     Not the key in its normal mode, which foodjis already answers to (its CCID
+     interface): Android would ask, at every plug, which application to open. -->
+<resources>
+    <usb-device vendor-id="8352" product-id="17117" />
+    <usb-device vendor-id="8352" product-id="17128" />
+</resources>

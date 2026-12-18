@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none_plugged">Κανένα Nitrokey 3 συνδεδεμένο.</string>
+    <string name="none_plugged_note">Συνδέστε το Nitrokey 3 στη θύρα USB του τηλεφώνου, με προσαρμογέα αν χρειάζεται. Μια ενημέρωση γίνεται μόνο μέσω USB: το NFC δεν μπορεί να μεταφέρει υλικολογισμικό.</string>
+    <string name="plugged_key">Nitrokey 3 συνδεδεμένο</string>
+    <string name="plugged_key_note">Στην κανονική του λειτουργία.</string>
+    <string name="plugged_lpc55_bootloader">Nitrokey 3 NFC (A ή C), στον φορτωτή εκκίνησής του</string>
+    <string name="plugged_nrf52_bootloader">Nitrokey 3A mini, στον φορτωτή εκκίνησής του</string>
+    <string name="plugged_bootloader_note">Περιμένει υλικολογισμικό. Αν αποσυνδεθεί και συνδεθεί ξανά, ξεκινά πάλι το δικό του, εφόσον είναι ακέραιο.</string>
+    <string name="conf_theme">Θέμα</string>
+    <string name="theme_dark">Σκούρο</string>
+    <string name="theme_system">Συστήματος</string>
+    <string name="theme_light">Ανοιχτό</string>
+    <string name="language_name">Ελληνικά</string>
+    <string name="conf_language">Γλώσσα</string>
+    <string name="conf_language_note">Αν και φτιαγμένο στη Γαλλία, το fookeys μιλά έντεκα γλώσσες.</string>
+    <string name="conf_language_change">⚑ Αλλαγή γλώσσας της εφαρμογής</string>
+    <string name="page_conf">Ρυθμίσεις</string>
+</resources>

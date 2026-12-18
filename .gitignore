@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+# Names the upload key and carries its passwords: never committed.
+keystore.properties
+*.jks
+*.keystore

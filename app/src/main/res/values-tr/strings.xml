@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none_plugged">Takılı Nitrokey 3 yok.</string>
+    <string name="none_plugged_note">Nitrokey 3\'ü telefonun USB bağlantı noktasına, gerekirse bir adaptörle takın. Güncelleme yalnızca USB ile yapılır: NFC bir donanım yazılımı taşıyamaz.</string>
+    <string name="plugged_key">Nitrokey 3 takılı</string>
+    <string name="plugged_key_note">Normal kipinde.</string>
+    <string name="plugged_lpc55_bootloader">Nitrokey 3 NFC (A veya C), önyükleyicisinde</string>
+    <string name="plugged_nrf52_bootloader">Nitrokey 3A mini, önyükleyicisinde</string>
+    <string name="plugged_bootloader_note">Bir donanım yazılımı bekliyor. Çıkarılıp yeniden takılınca, sağlamsa kendi yazılımını yeniden başlatır.</string>
+    <string name="conf_theme">Tema</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="language_name">Türkçe</string>
+    <string name="conf_language">Dil</string>
+    <string name="conf_language_note">Fransa\'da yapılmış olsa da fookeys on bir dil konuşuyor.</string>
+    <string name="conf_language_change">⚑ Uygulamanın dilini değiştir</string>
+    <string name="page_conf">Ayarlar</string>
+</resources>

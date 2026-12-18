@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none_plugged">Nitrokey 3 не підключено.</string>
+    <string name="none_plugged_note">Підключіть Nitrokey 3 до USB-порту телефона, за потреби через перехідник. Оновлення йде лише через USB: NFC не може передати прошивку.</string>
+    <string name="plugged_key">Nitrokey 3 підключено</string>
+    <string name="plugged_key_note">У звичайному режимі.</string>
+    <string name="plugged_lpc55_bootloader">Nitrokey 3 NFC (A або C), у завантажувачі</string>
+    <string name="plugged_nrf52_bootloader">Nitrokey 3A mini, у завантажувачі</string>
+    <string name="plugged_bootloader_note">Він чекає на прошивку. Якщо його від’єднати й під’єднати знову, він запустить свою, якщо вона ціла.</string>
+    <string name="conf_theme">Тема</string>
+    <string name="theme_dark">Темна</string>
+    <string name="theme_system">Системна</string>
+    <string name="theme_light">Світла</string>
+    <string name="language_name">українська</string>
+    <string name="conf_language">Мова</string>
+    <string name="conf_language_note">Хоча fookeys зроблено у Франції, він розмовляє одинадцятьма мовами.</string>
+    <string name="conf_language_change">⚑ Змінити мову застосунку</string>
+    <string name="page_conf">Налаштування</string>
+</resources>

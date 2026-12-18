@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none_plugged">Aucune Nitrokey 3 branchée.</string>
+    <string name="none_plugged_note">Branchez la Nitrokey 3 sur le port USB du téléphone, au besoin par un adaptateur. Une mise à jour ne passe que par l\'USB : le NFC ne peut pas transporter un firmware.</string>
+    <string name="plugged_key">Nitrokey 3 branchée</string>
+    <string name="plugged_key_note">Dans son mode normal.</string>
+    <string name="plugged_lpc55_bootloader">Nitrokey 3 NFC (A ou C), dans son chargeur d\'amorçage</string>
+    <string name="plugged_nrf52_bootloader">Nitrokey 3A mini, dans son chargeur d\'amorçage</string>
+    <string name="plugged_bootloader_note">Elle attend un firmware. Débranchée puis rebranchée, elle redémarre le sien, s\'il est intact.</string>
+    <string name="conf_theme">Thème</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="language_name">français</string>
+    <string name="conf_language">Langue</string>
+    <string name="conf_language_note">Bien que fabriqué en France, fookeys parle onze langues.</string>
+    <string name="conf_language_change">⚑ Changer la langue de l\'application</string>
+    <string name="page_conf">Configuration</string>
+</resources>
