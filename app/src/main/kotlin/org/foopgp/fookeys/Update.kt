@@ -58,8 +58,9 @@ class Update(
         mboot.use { it.write(firmware.lpc55) { done, whole -> said(Step.WRITING, done, whole) } }
         said(Step.RESTARTING, 0, 0)
         val back = await(Plugged.PID_NK3, 60) ?: throw Gone("the key")
-        said(Step.CHECKING, 0, 0)
+        said(Step.ACCESS, 0, 0)
         access(back)
+        said(Step.CHECKING, 0, 0)
         val version = Ctaphid.open(usb, back)?.use { Version.of(it.version()) } ?: throw IOException("the key cannot be opened")
         if (version.core() != firmware.version.core()) throw Still(version.toString())
         return version
@@ -81,11 +82,20 @@ class Update(
      */
     private fun access(device: UsbDevice) {
         if (usb.hasPermission(device)) return
+        // A moment for Android to be done with the device just come, and for
+        // what it offers on its own (foodjis, for a key in its normal mode):
+        // asked too soon, the question never showed (seen on Android 10).
+        Thread.sleep(1000)
         val flags = if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
-        usb.requestPermission(device, PendingIntent.getBroadcast(context, 1, Intent(ACCESS).setPackage(context.packageName), flags))
-        repeat(240) {
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        repeat(6) {
             if (usb.hasPermission(device)) return
-            Thread.sleep(500)
+            main.post { usb.requestPermission(device, PendingIntent.getBroadcast(context, 1, Intent(ACCESS).setPackage(context.packageName), flags)) }
+            // Asked again every 20 seconds, two minutes in all, should the question have gone unseen.
+            repeat(40) {
+                if (usb.hasPermission(device)) return
+                Thread.sleep(500)
+            }
         }
         throw IOException("access to the key was not allowed")
     }

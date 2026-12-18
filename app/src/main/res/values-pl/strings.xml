@@ -28,12 +28,12 @@
     <string name="reinstall">Zainstaluj ponownie %1$s</string>
     <string name="repair">Zainstaluj firmware %1$s</string>
     <string name="up_to_date">Aktualny.</string>
-    <string name="newer_than_carried">Nowszy niż dołączony firmware (%1$s): firmware nie może wrócić do starszej wersji.</string>
+    <string name="newer_than_carried">Nowszy niż firmware dostępny tutaj (%1$s): firmware nie może wrócić do starszej wersji.</string>
     <string name="no_room_for_migration">Za mało miejsca w pamięci wewnętrznej klucza na migrację wersji 1.8.2: zaktualizuj go za pomocą nitropy, które wyjaśnia, co zrobić (informacje o wersji 1.8.2).</string>
     <string name="nrf52_later">Aktualizacja Nitrokey 3A mini pojawi się w kolejnej wersji fookeys.</string>
-    <string name="carried">Dołączony firmware</string>
+    <string name="carried">Dostępne firmware</string>
     <string name="carried_one">Nitrokey 3 %1$s, najnowsza stabilna wersja, tak jak opublikował ją Nitrokey.</string>
-    <string name="carried_broken">Dołączony firmware jest uszkodzony: %1$s</string>
+    <string name="carried_broken">Firmware dostarczany przez fookeys jest uszkodzony: %1$s</string>
     <string name="confirm_update">Zaktualizować klucz do firmware %1$s?\n\nJego dane pozostaną. Klucz poprosi o dotknięcie, a potem dwa razy się uruchomi ponownie. Nie odłączaj go do końca.</string>
     <string name="confirm_reinstall">Zainstalować ponownie firmware %1$s?\n\nJego dane pozostaną. Klucz poprosi o dotknięcie, a potem dwa razy się uruchomi ponownie. Nie odłączaj go do końca.</string>
     <string name="confirm_repair">Zainstalować firmware %1$s na kluczu czekającym w bootloaderze?\n\nNie odłączaj go do końca.</string>

@@ -30,12 +30,12 @@
     <string name="reinstall">Install %1$s again</string>
     <string name="repair">Install firmware %1$s</string>
     <string name="up_to_date">Up to date.</string>
-    <string name="newer_than_carried">Newer than the firmware carried (%1$s): a firmware cannot be taken back to an older one.</string>
+    <string name="newer_than_carried">Newer than the firmware available here (%1$s): a firmware cannot be taken back to an older one.</string>
     <string name="no_room_for_migration">Not enough room left in the key\'s internal storage for the migration of version 1.8.2: update it with nitropy, which explains what to do (release notes of 1.8.2).</string>
     <string name="nrf52_later">Updating the Nitrokey 3A mini will come in a later version of fookeys.</string>
-    <string name="carried">Firmware carried</string>
+    <string name="carried">Available firmwares</string>
     <string name="carried_one">Nitrokey 3 %1$s, the latest stable release, as Nitrokey published it.</string>
-    <string name="carried_broken">The firmware carried is damaged: %1$s</string>
+    <string name="carried_broken">The firmware fookeys provides is damaged: %1$s</string>
     <string name="confirm_update">Update the key to firmware %1$s?\n\nIts data stays. The key will ask to be touched, then restart twice. Do not unplug it until the end.</string>
     <string name="confirm_reinstall">Install firmware %1$s again?\n\nIts data stays. The key will ask to be touched, then restart twice. Do not unplug it until the end.</string>
     <string name="confirm_repair">Install firmware %1$s on the key waiting in its bootloader?\n\nDo not unplug it until the end.</string>

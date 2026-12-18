@@ -28,12 +28,12 @@
     <string name="reinstall">Reinstalla %1$s</string>
     <string name="repair">Installa il firmware %1$s</string>
     <string name="up_to_date">Aggiornata.</string>
-    <string name="newer_than_carried">Più recente del firmware incluso (%1$s): un firmware non può tornare a una versione precedente.</string>
+    <string name="newer_than_carried">Più recente del firmware disponibile qui (%1$s): un firmware non può tornare a una versione precedente.</string>
     <string name="no_room_for_migration">Spazio insufficiente nella memoria interna della chiave per la migrazione della versione 1.8.2: aggiornala con nitropy, che spiega come fare (note della versione 1.8.2).</string>
     <string name="nrf52_later">L\'aggiornamento della Nitrokey 3A mini arriverà in una prossima versione di fookeys.</string>
-    <string name="carried">Firmware incluso</string>
+    <string name="carried">Firmware disponibili</string>
     <string name="carried_one">Nitrokey 3 %1$s, l\'ultima versione stabile, come Nitrokey l\'ha pubblicata.</string>
-    <string name="carried_broken">Il firmware incluso è danneggiato: %1$s</string>
+    <string name="carried_broken">Il firmware fornito da fookeys è danneggiato: %1$s</string>
     <string name="confirm_update">Aggiornare la chiave al firmware %1$s?\n\nI suoi dati restano. La chiave chiederà di essere toccata, poi si riavvierà due volte. Non scollegarla fino alla fine.</string>
     <string name="confirm_reinstall">Reinstallare il firmware %1$s?\n\nI suoi dati restano. La chiave chiederà di essere toccata, poi si riavvierà due volte. Non scollegarla fino alla fine.</string>
     <string name="confirm_repair">Installare il firmware %1$s sulla chiave che attende nel suo bootloader?\n\nNon scollegarla fino alla fine.</string>

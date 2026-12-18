@@ -28,12 +28,12 @@
     <string name="reinstall">%1$s neu installieren</string>
     <string name="repair">Firmware %1$s installieren</string>
     <string name="up_to_date">Aktuell.</string>
-    <string name="newer_than_carried">Neuer als die mitgelieferte Firmware (%1$s): Eine Firmware lässt sich nicht auf eine ältere zurücksetzen.</string>
+    <string name="newer_than_carried">Neuer als die hier verfügbare Firmware (%1$s): Eine Firmware lässt sich nicht auf eine ältere zurücksetzen.</string>
     <string name="no_room_for_migration">Nicht genug Platz im internen Speicher des Schlüssels für die Migration der Version 1.8.2: Aktualisieren Sie ihn mit nitropy, das die Schritte erklärt (Versionshinweise zu 1.8.2).</string>
     <string name="nrf52_later">Die Aktualisierung des Nitrokey 3A mini kommt in einer späteren Version von fookeys.</string>
-    <string name="carried">Mitgelieferte Firmware</string>
+    <string name="carried">Verfügbare Firmwares</string>
     <string name="carried_one">Nitrokey 3 %1$s, die neueste stabile Version, wie Nitrokey sie veröffentlicht hat.</string>
-    <string name="carried_broken">Die mitgelieferte Firmware ist beschädigt: %1$s</string>
+    <string name="carried_broken">Die von fookeys bereitgestellte Firmware ist beschädigt: %1$s</string>
     <string name="confirm_update">Den Schlüssel auf Firmware %1$s aktualisieren?\n\nSeine Daten bleiben erhalten. Der Schlüssel bittet um eine Berührung und startet dann zweimal neu. Ziehen Sie ihn bis zum Ende nicht ab.</string>
     <string name="confirm_reinstall">Firmware %1$s neu installieren?\n\nSeine Daten bleiben erhalten. Der Schlüssel bittet um eine Berührung und startet dann zweimal neu. Ziehen Sie ihn bis zum Ende nicht ab.</string>
     <string name="confirm_repair">Firmware %1$s auf dem Schlüssel installieren, der in seinem Bootloader wartet?\n\nZiehen Sie ihn bis zum Ende nicht ab.</string>

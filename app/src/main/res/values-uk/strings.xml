@@ -28,12 +28,12 @@
     <string name="reinstall">Перевстановити %1$s</string>
     <string name="repair">Встановити прошивку %1$s</string>
     <string name="up_to_date">Актуальна.</string>
-    <string name="newer_than_carried">Новіша за вбудовану прошивку (%1$s): прошивку не можна повернути до старішої версії.</string>
+    <string name="newer_than_carried">Новіша за прошивку, доступну тут (%1$s): прошивку не можна повернути до старішої версії.</string>
     <string name="no_room_for_migration">У внутрішній пам’яті ключа недостатньо місця для міграції версії 1.8.2: оновіть його за допомогою nitropy, де пояснено, що робити (нотатки до версії 1.8.2).</string>
     <string name="nrf52_later">Оновлення Nitrokey 3A mini з’явиться в наступній версії fookeys.</string>
-    <string name="carried">Вбудована прошивка</string>
+    <string name="carried">Доступні прошивки</string>
     <string name="carried_one">Nitrokey 3 %1$s, остання стабільна версія, у тому вигляді, як її опублікувала Nitrokey.</string>
-    <string name="carried_broken">Вбудовану прошивку пошкоджено: %1$s</string>
+    <string name="carried_broken">Прошивку, яку надає fookeys, пошкоджено: %1$s</string>
     <string name="confirm_update">Оновити ключ до прошивки %1$s?\n\nЙого дані збережуться. Ключ попросить доторкнутися до нього, потім двічі перезапуститься. Не від’єднуйте його до кінця.</string>
     <string name="confirm_reinstall">Перевстановити прошивку %1$s?\n\nЙого дані збережуться. Ключ попросить доторкнутися до нього, потім двічі перезапуститься. Не від’єднуйте його до кінця.</string>
     <string name="confirm_repair">Встановити прошивку %1$s на ключ, що чекає в завантажувачі?\n\nНе від’єднуйте його до кінця.</string>

@@ -31,7 +31,8 @@ class Mboot private constructor(
      * the whole. Then the chip reset, to start the new firmware.
      */
     fun write(sb2: ByteArray, sent: (Int, Int) -> Unit) {
-        val packet = maxPacketSize() ?: 32
+        // What the ROM says it takes, within one HID report: its header and the data, in one USB packet.
+        val packet = minOf(maxPacketSize() ?: 32, (output?.maxPacketSize ?: input.maxPacketSize) - 4)
         command(Frames.receiveSbFile(sb2.size))
         val pause = Firmware.Sb2.firstBootTagBlock(sb2).toLong() * 16
         var paused = false
@@ -71,8 +72,9 @@ class Mboot private constructor(
         if (written != report.size) throw IOException("LPC55 bootloader: write failed")
     }
 
+    /** One report in: one USB packet, as hidraw gives one report per read -- a full packet would leave a larger read waiting for more. */
     private fun receive(timeout: Int): ByteArray {
-        val buffer = ByteArray(1024)
+        val buffer = ByteArray(input.maxPacketSize)
         val got = connection.bulkTransfer(input, buffer, buffer.size, timeout)
         if (got <= 0) throw IOException("LPC55 bootloader: no answer")
         return buffer.copyOf(got)
