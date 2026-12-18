@@ -67,4 +67,7 @@
     <string name="about_firmware">Прошивка Nitrokey 3 %1$s от Nitrokey GmbH и авторов её компонентов: MIT, компоненты — под собственными лицензиями, в опубликованном виде.</string>
     <string name="about_firmware_licences">Прочитать лицензии прошивки</string>
     <string name="about_firmware_home">Открыть страницу прошивки</string>
+    <string name="about_privacy">Конфиденциальность</string>
+    <string name="about_privacy_body">fookeys ничего не собирает и не может выйти в сеть: у него нет на это разрешения.</string>
+    <string name="about_privacy_open">Политика конфиденциальности</string>
 </resources>

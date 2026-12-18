@@ -67,4 +67,7 @@
     <string name="about_firmware">Το υλικολογισμικό Nitrokey 3 %1$s, της Nitrokey GmbH και των δημιουργών των στοιχείων του: MIT, τα στοιχεία του με τις δικές τους άδειες, όπως δημοσιεύτηκε.</string>
     <string name="about_firmware_licences">Διαβάστε τις άδειες του υλικολογισμικού</string>
     <string name="about_firmware_home">Δείτε τη σελίδα του υλικολογισμικού</string>
+    <string name="about_privacy">Απόρρητο</string>
+    <string name="about_privacy_body">Το fookeys δεν συλλέγει τίποτα και δεν μπορεί να συνδεθεί στο δίκτυο: δεν έχει την άδεια.</string>
+    <string name="about_privacy_open">Πολιτική απορρήτου</string>
 </resources>

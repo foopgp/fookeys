@@ -67,4 +67,7 @@
     <string name="about_firmware">O firmware Nitrokey 3 %1$s, da Nitrokey GmbH e dos autores dos seus componentes: MIT, os seus componentes sob as suas próprias licenças, tal como publicado.</string>
     <string name="about_firmware_licences">Ler as licenças do firmware</string>
     <string name="about_firmware_home">Ver a página do firmware</string>
+    <string name="about_privacy">Privacidade</string>
+    <string name="about_privacy_body">O fookeys não recolhe nada e não pode aceder à rede: não tem permissão para isso.</string>
+    <string name="about_privacy_open">Política de privacidade</string>
 </resources>

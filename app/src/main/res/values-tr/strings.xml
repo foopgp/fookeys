@@ -67,4 +67,7 @@
     <string name="about_firmware">Nitrokey 3 donanım yazılımı %1$s, Nitrokey GmbH ve bileşenlerinin yazarları tarafından: MIT, bileşenleri kendi lisanslarıyla, yayımlandığı haliyle.</string>
     <string name="about_firmware_licences">Donanım yazılımının lisanslarını oku</string>
     <string name="about_firmware_home">Donanım yazılımının sayfasını gör</string>
+    <string name="about_privacy">Gizlilik</string>
+    <string name="about_privacy_body">fookeys hiçbir şey toplamaz ve ağa erişemez: buna izni yoktur.</string>
+    <string name="about_privacy_open">Gizlilik politikası</string>
 </resources>

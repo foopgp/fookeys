@@ -58,11 +58,22 @@ class AboutActivity : Activity() {
         column.addView(paragraph(getString(R.string.about_source)))
         column.addView(Look.button(this, getString(R.string.about_licence_gnu)) { open("https://www.gnu.org/licenses/gpl-3.0.html#license-text") })
 
+        // The store asks for a privacy policy reachable from the application: it is the application's own page, in its language.
+        column.addView(heading(R.string.about_privacy))
+        column.addView(paragraph(getString(R.string.about_privacy_body)))
+        column.addView(Look.button(this, getString(R.string.about_privacy_open)) { open(privacyPage()) })
+
         // The firmware is Nitrokey's, passed on as published: its notice travels with it, and shows here.
         column.addView(heading(R.string.about_third_party))
         column.addView(paragraph(getString(R.string.about_firmware, Firmware.CARRIED)))
         column.addView(Look.button(this, getString(R.string.about_firmware_licences)) { notice() })
         column.addView(Look.button(this, getString(R.string.about_firmware_home)) { open(firmwareHome) })
+    }
+
+    /** The site serves English at its root and every other language under its own tag. */
+    private fun privacyPage(): String {
+        val tag = getString(R.string.language_tag)
+        return "https://foodjis.foopgp.org" + (if (tag == "en") "" else "/$tag") + "/fookeys/"
     }
 
     /** The firmware's licensing notice, as Nitrokey ships it beside the firmware. */
