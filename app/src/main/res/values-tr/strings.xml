@@ -16,4 +16,12 @@
     <string name="conf_language_note">Fransa\'da yapılmış olsa da fookeys on bir dil konuşuyor.</string>
     <string name="conf_language_change">⚑ Uygulamanın dilini değiştir</string>
     <string name="page_conf">Ayarlar</string>
+    <string name="read_key">Anahtarı oku</string>
+    <string name="reading">Anahtar okunuyor…</string>
+    <string name="key_read">Donanım yazılımı %1$s\n%2$s</string>
+    <string name="chip_lpc55">Nitrokey 3 NFC (A veya C), LPC55 yongası</string>
+    <string name="chip_nrf52">Nitrokey 3A mini, nRF52 yongası</string>
+    <string name="chip_unknown">Bu donanım yazılımı yongayı bildirmiyor</string>
+    <string name="read_failed">Anahtar okunamadı: %1$s</string>
+    <string name="access_refused">Anahtara erişime izin verilmedi.</string>
 </resources>

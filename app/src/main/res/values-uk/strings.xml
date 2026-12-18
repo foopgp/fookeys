@@ -16,4 +16,12 @@
     <string name="conf_language_note">Хоча fookeys зроблено у Франції, він розмовляє одинадцятьма мовами.</string>
     <string name="conf_language_change">⚑ Змінити мову застосунку</string>
     <string name="page_conf">Налаштування</string>
+    <string name="read_key">Прочитати ключ</string>
+    <string name="reading">Читання ключа…</string>
+    <string name="key_read">Прошивка %1$s\n%2$s</string>
+    <string name="chip_lpc55">Nitrokey 3 NFC (A або C), чип LPC55</string>
+    <string name="chip_nrf52">Nitrokey 3A mini, чип nRF52</string>
+    <string name="chip_unknown">Ця прошивка не повідомляє чип</string>
+    <string name="read_failed">Не вдалося прочитати ключ: %1$s</string>
+    <string name="access_refused">Доступ до ключа не дозволено.</string>
 </resources>

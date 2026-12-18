@@ -16,4 +16,12 @@
     <string name="conf_language_note">Obwohl in Frankreich gemacht, spricht fookeys elf Sprachen.</string>
     <string name="conf_language_change">⚑ Sprache der App ändern</string>
     <string name="page_conf">Konfiguration</string>
+    <string name="read_key">Schlüssel lesen</string>
+    <string name="reading">Schlüssel wird gelesen…</string>
+    <string name="key_read">Firmware %1$s\n%2$s</string>
+    <string name="chip_lpc55">Nitrokey 3 NFC (A oder C), LPC55-Chip</string>
+    <string name="chip_nrf52">Nitrokey 3A mini, nRF52-Chip</string>
+    <string name="chip_unknown">Chip von dieser Firmware nicht angegeben</string>
+    <string name="read_failed">Schlüssel konnte nicht gelesen werden: %1$s</string>
+    <string name="access_refused">Der Zugriff auf den Schlüssel wurde nicht erlaubt.</string>
 </resources>

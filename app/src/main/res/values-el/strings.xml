@@ -16,4 +16,12 @@
     <string name="conf_language_note">Αν και φτιαγμένο στη Γαλλία, το fookeys μιλά έντεκα γλώσσες.</string>
     <string name="conf_language_change">⚑ Αλλαγή γλώσσας της εφαρμογής</string>
     <string name="page_conf">Ρυθμίσεις</string>
+    <string name="read_key">Ανάγνωση κλειδιού</string>
+    <string name="reading">Ανάγνωση του κλειδιού…</string>
+    <string name="key_read">Υλικολογισμικό %1$s\n%2$s</string>
+    <string name="chip_lpc55">Nitrokey 3 NFC (A ή C), τσιπ LPC55</string>
+    <string name="chip_nrf52">Nitrokey 3A mini, τσιπ nRF52</string>
+    <string name="chip_unknown">Το τσιπ δεν αναφέρεται από αυτό το υλικολογισμικό</string>
+    <string name="read_failed">Αδύνατη η ανάγνωση του κλειδιού: %1$s</string>
+    <string name="access_refused">Δεν επιτράπηκε η πρόσβαση στο κλειδί.</string>
 </resources>

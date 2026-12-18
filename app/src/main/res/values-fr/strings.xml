@@ -16,4 +16,12 @@
     <string name="conf_language_note">Bien que fabriqué en France, fookeys parle onze langues.</string>
     <string name="conf_language_change">⚑ Changer la langue de l\'application</string>
     <string name="page_conf">Configuration</string>
+    <string name="read_key">Lire la clé</string>
+    <string name="reading">Lecture de la clé…</string>
+    <string name="key_read">Firmware %1$s\n%2$s</string>
+    <string name="chip_lpc55">Nitrokey 3 NFC (A ou C), puce LPC55</string>
+    <string name="chip_nrf52">Nitrokey 3A mini, puce nRF52</string>
+    <string name="chip_unknown">Puce non indiquée par ce firmware</string>
+    <string name="read_failed">Lecture de la clé impossible : %1$s</string>
+    <string name="access_refused">L\'accès à la clé n\'a pas été autorisé.</string>
 </resources>
