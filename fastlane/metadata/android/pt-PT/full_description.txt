@@ -1,0 +1,10 @@
+O fookeys destina-se aos técnicos que cuidam de chaves de segurança. A sua primeira tarefa: levar uma Nitrokey 3 ao firmware estável mais recente, ou reparar uma que ficou no seu carregador de arranque.
+
+• Ligue a chave ao telemóvel por USB (com um adaptador, se for preciso): o fookeys lê a versão do seu firmware e o seu chip.
+• Nitrokey 3 NFC (A ou C): atualização para o firmware 2.0.0, a versão estável mais recente da Nitrokey, incluída na aplicação e verificada antes de cada escrita. Um toque na chave confirma.
+• Uma chave que ficou no seu carregador de arranque abre o fookeys por si só, e pode ser reparada.
+• Nitrokey 3A mini: por agora só leitura; a sua atualização virá depois de experimentada numa chave real.
+
+Sem permissão de rede, sem conta, sem publicidade: o firmware viaja com a aplicação, tal como a Nitrokey o publicou.
+
+O fookeys não é uma aplicação da Nitrokey GmbH. É software livre sob a licença GPL-3.0, publicado pela associação foopgp.

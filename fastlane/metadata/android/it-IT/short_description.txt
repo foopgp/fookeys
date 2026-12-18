@@ -1,0 +1,1 @@
+Aggiorna o ripara una Nitrokey 3 via USB, senza rete: per tecnici.

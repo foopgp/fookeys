@@ -1,0 +1,10 @@
+fookeys jest dla techników, którzy zajmują się kluczami bezpieczeństwa. Jego pierwsze zadanie: zaktualizować Nitrokey 3 do najnowszego stabilnego firmware'u albo naprawić klucz, który został w bootloaderze.
+
+• Podłącz klucz do telefonu przez USB (w razie potrzeby przez przejściówkę): fookeys odczyta wersję firmware'u i układ.
+• Nitrokey 3 NFC (A lub C): aktualizacja do firmware'u 2.0.0, najnowszej stabilnej wersji Nitrokey, dołączonej do aplikacji i sprawdzanej przed każdym zapisem. Dotknięcie klucza potwierdza.
+• Klucz, który został w bootloaderze, sam otwiera fookeys i można go naprawić.
+• Nitrokey 3A mini: na razie tylko odczyt; jego aktualizacja pojawi się po wypróbowaniu na prawdziwym kluczu.
+
+Bez uprawnień sieciowych, bez konta, bez reklam: firmware podróżuje z aplikacją, w postaci opublikowanej przez Nitrokey.
+
+fookeys nie jest aplikacją Nitrokey GmbH. To wolne oprogramowanie na licencji GPL-3.0, wydane przez stowarzyszenie foopgp.

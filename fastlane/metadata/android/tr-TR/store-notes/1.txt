@@ -1,0 +1,5 @@
+İlk sürüm.
+• Bir Nitrokey 3'ü USB üzerinden okur: donanım yazılımını ve yongasını.
+• Bir Nitrokey 3 NFC'yi (A veya C) uygulamayla birlikte gelen, Nitrokey'in en son kararlı sürümü olan 2.0.0 donanım yazılımına getirir: ağ gerekmez.
+• Önyükleyicisinde kalmış bir anahtarı onarır.
+• Nitrokey 3A mini'yi okur; güncellemesi gerçek bir anahtarda denendikten sonra gelecek.

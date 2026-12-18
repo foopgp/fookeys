@@ -1,0 +1,5 @@
+Pierwsza wersja.
+• Odczytuje Nitrokey 3 przez USB: jego firmware i układ.
+• Aktualizuje Nitrokey 3 NFC (A lub C) do firmware'u 2.0.0, najnowszej stabilnej wersji Nitrokey, dołączonej do aplikacji: sieć nie jest potrzebna.
+• Naprawia klucz, który został w bootloaderze.
+• Odczytuje Nitrokey 3A mini; jego aktualizacja pojawi się po wypróbowaniu na prawdziwym kluczu.

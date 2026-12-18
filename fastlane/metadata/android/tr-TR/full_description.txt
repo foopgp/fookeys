@@ -1,0 +1,10 @@
+fookeys, güvenlik anahtarlarıyla ilgilenen teknisyenler içindir. İlk görevi: bir Nitrokey 3'ü en son kararlı donanım yazılımına getirmek ya da önyükleyicisinde kalmış bir anahtarı onarmak.
+
+• Anahtarı telefona USB ile takın (gerekirse bir adaptörle): fookeys donanım yazılımının sürümünü ve yongasını okur.
+• Nitrokey 3 NFC (A veya C): uygulamayla birlikte gelen ve her yazmadan önce denetlenen, Nitrokey'in en son kararlı sürümü 2.0.0 donanım yazılımına güncelleme. Anahtara bir dokunuş onaylar.
+• Önyükleyicisinde kalmış bir anahtar fookeys'i kendiliğinden açar ve onarılabilir.
+• Nitrokey 3A mini: şimdilik yalnızca okuma; güncellemesi gerçek bir anahtarda denendikten sonra gelecek.
+
+Ağ izni yok, hesap yok, reklam yok: donanım yazılımı, Nitrokey'in yayımladığı haliyle uygulamayla birlikte gelir.
+
+fookeys, Nitrokey GmbH'nin bir uygulaması değildir. foopgp derneği tarafından yayımlanan, GPL-3.0 lisanslı özgür bir yazılımdır.
