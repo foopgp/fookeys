@@ -91,14 +91,11 @@ class Update(
         Thread.sleep(1000)
         val flags = if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
         val main = android.os.Handler(android.os.Looper.getMainLooper())
-        repeat(6) {
+        main.post { usb.requestPermission(device, PendingIntent.getBroadcast(context, 1, Intent(ACCESS).setPackage(context.packageName), flags)) }
+        // Asked once: asked again, the questions pile up, one under the other.
+        repeat(240) {
             if (usb.hasPermission(device)) return
-            main.post { usb.requestPermission(device, PendingIntent.getBroadcast(context, 1, Intent(ACCESS).setPackage(context.packageName), flags)) }
-            // Asked again every 20 seconds, two minutes in all, should the question have gone unseen.
-            repeat(40) {
-                if (usb.hasPermission(device)) return
-                Thread.sleep(500)
-            }
+            Thread.sleep(500)
         }
         throw IOException("access to the key was not allowed")
     }
