@@ -56,4 +56,17 @@
     <string name="no_bootloader">The key restarted, but never showed itself in its bootloader: nothing was written. Unplug it, plug it in again, and start over.</string>
     <string name="nrf52_untried">fookeys can already read a Nitrokey 3A mini, but has never updated one: this update stays off until it has been tried on a real key.</string>
     <string name="nrf52_migration">Its storage will be migrated during this update: it must hold no more than 45 resident keys, and its first start may take up to 3 minutes. Never unplug it while its light is on.</string>
+    <string name="language_tag">en</string>
+    <string name="about_title">About</string>
+    <string name="about_news">What\'s new</string>
+    <string name="about_copyright">Copyright</string>
+    <string name="about_licence">Licence</string>
+    <string name="about_licence_body">GNU General Public License, version 3 only (GPL-3.0-only).</string>
+    <string name="about_source">You have the right to obtain the source code corresponding to this application: ask the authors above.</string>
+    <string name="about_licence_gnu">Read the GPL-3.0 licence</string>
+    <string name="about_third_party">Third-party components</string>
+    <string name="about_what">fookeys is for technicians: it brings a Nitrokey 3 to the latest stable firmware, or repairs one left in its bootloader, over USB and without network access.</string>
+    <string name="about_firmware">The Nitrokey 3 firmware %1$s, by Nitrokey GmbH and the authors of its components: MIT, its components under their own licences, as published.</string>
+    <string name="about_firmware_licences">Read the firmware\'s licences</string>
+    <string name="about_firmware_home">See the firmware\'s page</string>
 </resources>

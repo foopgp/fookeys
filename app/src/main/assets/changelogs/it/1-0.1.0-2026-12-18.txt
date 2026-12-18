@@ -1,0 +1,5 @@
+Prima versione.
+• Legge una Nitrokey 3 via USB: il suo firmware e il suo chip.
+• Porta una Nitrokey 3 NFC (A o C) al firmware 2.0.0, l'ultima versione stabile di Nitrokey, inclusa nell'applicazione: nessuna rete necessaria.
+• Ripara una chiave rimasta nel suo bootloader.
+• Legge la Nitrokey 3A mini; il suo aggiornamento arriverà una volta provato su una chiave reale.

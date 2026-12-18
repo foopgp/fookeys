@@ -54,4 +54,17 @@
     <string name="no_bootloader">Klucz uruchomił się ponownie, ale nie pojawił się w bootloaderze: nic nie zostało zapisane. Odłącz go, podłącz ponownie i zacznij od nowa.</string>
     <string name="nrf52_untried">fookeys potrafi już odczytać Nitrokey 3A mini, ale jeszcze żadnego nie zaktualizował: ta aktualizacja pozostaje wyłączona, dopóki nie zostanie wypróbowana na prawdziwym kluczu.</string>
     <string name="nrf52_migration">Podczas tej aktualizacji jego pamięć zostanie zmigrowana: nie może zawierać więcej niż 45 kluczy rezydentnych, a pierwsze uruchomienie może potrwać do 3 minut. Nigdy nie odłączaj go, gdy świeci jego dioda.</string>
+    <string name="language_tag">pl</string>
+    <string name="about_title">O programie</string>
+    <string name="about_news">Nowości</string>
+    <string name="about_copyright">Prawa autorskie</string>
+    <string name="about_licence">Licencja</string>
+    <string name="about_licence_body">GNU General Public License, wyłącznie wersja 3 (GPL-3.0-only).</string>
+    <string name="about_source">Masz prawo otrzymać kod źródłowy tej aplikacji: poproś o niego autorów wymienionych powyżej.</string>
+    <string name="about_licence_gnu">Przeczytaj licencję GPL-3.0</string>
+    <string name="about_third_party">Komponenty innych firm</string>
+    <string name="about_what">fookeys jest dla techników: aktualizuje Nitrokey 3 do najnowszego stabilnego firmware\'u albo naprawia klucz, który został w bootloaderze, przez USB i bez dostępu do sieci.</string>
+    <string name="about_firmware">Firmware Nitrokey 3 %1$s, autorstwa Nitrokey GmbH i autorów jego składników: MIT, składniki na własnych licencjach, w postaci opublikowanej.</string>
+    <string name="about_firmware_licences">Przeczytaj licencje firmware\'u</string>
+    <string name="about_firmware_home">Zobacz stronę firmware\'u</string>
 </resources>

@@ -54,4 +54,17 @@
     <string name="no_bootloader">Το κλειδί επανεκκίνησε, αλλά δεν εμφανίστηκε ποτέ στον φορτωτή εκκίνησής του: τίποτα δεν γράφτηκε. Αποσυνδέστε το, συνδέστε το ξανά και ξεκινήστε από την αρχή.</string>
     <string name="nrf52_untried">Το fookeys διαβάζει ήδη ένα Nitrokey 3A mini, αλλά δεν έχει ενημερώσει ακόμη κανένα: αυτή η ενημέρωση μένει απενεργοποιημένη μέχρι να δοκιμαστεί σε πραγματικό κλειδί.</string>
     <string name="nrf52_migration">Ο χώρος αποθήκευσής του θα μετεγκατασταθεί κατά την ενημέρωση: δεν πρέπει να περιέχει πάνω από 45 μόνιμα κλειδιά, και η πρώτη εκκίνηση μπορεί να διαρκέσει έως 3 λεπτά. Μην το αποσυνδέετε ποτέ όσο η λυχνία του είναι αναμμένη.</string>
+    <string name="language_tag">el</string>
+    <string name="about_title">Πληροφορίες</string>
+    <string name="about_news">Τι νέο υπάρχει</string>
+    <string name="about_copyright">Πνευματικά δικαιώματα</string>
+    <string name="about_licence">Άδεια χρήσης</string>
+    <string name="about_licence_body">GNU General Public License, μόνο έκδοση 3 (GPL-3.0-only).</string>
+    <string name="about_source">Έχετε το δικαίωμα να λάβετε τον πηγαίο κώδικα αυτής της εφαρμογής: ζητήστε τον από τους παραπάνω δημιουργούς.</string>
+    <string name="about_licence_gnu">Ανάγνωση της άδειας GPL-3.0</string>
+    <string name="about_third_party">Στοιχεία τρίτων</string>
+    <string name="about_what">Το fookeys απευθύνεται σε τεχνικούς: φέρνει ένα Nitrokey 3 στο τελευταίο σταθερό υλικολογισμικό ή επισκευάζει ένα που έμεινε στον φορτωτή εκκίνησης, μέσω USB και χωρίς πρόσβαση στο δίκτυο.</string>
+    <string name="about_firmware">Το υλικολογισμικό Nitrokey 3 %1$s, της Nitrokey GmbH και των δημιουργών των στοιχείων του: MIT, τα στοιχεία του με τις δικές τους άδειες, όπως δημοσιεύτηκε.</string>
+    <string name="about_firmware_licences">Διαβάστε τις άδειες του υλικολογισμικού</string>
+    <string name="about_firmware_home">Δείτε τη σελίδα του υλικολογισμικού</string>
 </resources>

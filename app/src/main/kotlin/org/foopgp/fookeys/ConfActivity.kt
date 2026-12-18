@@ -11,17 +11,23 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 
-/** The configuration: the language the pages are in, and their theme. */
+/** The configuration: the language the pages are in, and their theme. Above what the application is, and what changed. */
 class ConfActivity : Activity() {
 
     private lateinit var column: LinearLayout
+
+    /** Left by the top; the foot pushed up goes to the page under. */
+    private val swipes by lazy { Swipes.watch(this) }
+
+    override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean = swipes.feed(event) || super.dispatchTouchEvent(event)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Look.dress(this)
         super.onCreate(savedInstanceState)
         Look.bar(this, getString(R.string.page_conf), back = true)
         column = Look.column(this)
-        setContentView(ScrollView(this).apply { addView(column) })
+        val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull().orEmpty()
+        setContentView(Swipes.under(this, ScrollView(this).apply { addView(column) }, "${getString(R.string.app_name)} — $version"))
         Edges.fit(this)
     }
 
@@ -72,7 +78,7 @@ class ConfActivity : Activity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            finish()
+            Swipes.leave(this)
             return true
         }
         return super.onOptionsItemSelected(item)

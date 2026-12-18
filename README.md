@@ -8,10 +8,13 @@ First: bring a **Nitrokey 3** (every variant: NFC A or C, A mini) to the
 latest stable firmware, or repair one left in its bootloader. The firmwares
 travel inside the application; it has no network permission.
 
-Two pages:
+The pages:
 
 - **Nitrokey 3**: the key plugged in, its state, and its update.
-- **Configuration**: the language and the theme, as in foodjis and foomms.
+- **Configuration**, **About**, **What's new**: one under the other, a ring
+  walked downwards, as in foodjis and foomms -- the language and the theme;
+  the authors, the licences, the firmware's notice; each version's notes
+  (`app/src/main/assets/changelogs/<language>/<code>-<version>-<date>.txt`).
 
 fookeys talks to the key itself, over USB: an update cannot go over NFC, and
 the key's bootloaders are not smart cards, which is all foodjis speaks to.

@@ -54,4 +54,17 @@
     <string name="no_bootloader">Anahtar yeniden başladı ama önyükleyicisinde hiç görünmedi: hiçbir şey yazılmadı. Çıkarın, yeniden takın ve baştan başlayın.</string>
     <string name="nrf52_untried">fookeys bir Nitrokey 3A mini\'yi okuyabiliyor ama henüz hiçbirini güncellemedi: bu güncelleme gerçek bir anahtarda denenene kadar kapalı kalır.</string>
     <string name="nrf52_migration">Bu güncelleme sırasında depolaması taşınacak: en fazla 45 yerleşik anahtar içermeli ve ilk açılışı 3 dakikaya kadar sürebilir. Işığı yanarken asla çıkarmayın.</string>
+    <string name="language_tag">tr</string>
+    <string name="about_title">Hakkında</string>
+    <string name="about_news">Yenilikler</string>
+    <string name="about_copyright">Telif hakkı</string>
+    <string name="about_licence">Lisans</string>
+    <string name="about_licence_body">GNU General Public License, yalnızca sürüm 3 (GPL-3.0-only).</string>
+    <string name="about_source">Bu uygulamanın kaynak kodunu edinme hakkınız var: yukarıdaki yazarlardan isteyin.</string>
+    <string name="about_licence_gnu">GPL-3.0 lisansını oku</string>
+    <string name="about_third_party">Üçüncü taraf bileşenler</string>
+    <string name="about_what">fookeys teknisyenler içindir: bir Nitrokey 3\'ü en son kararlı donanım yazılımına getirir ya da önyükleyicisinde kalmış bir anahtarı onarır; USB üzerinden ve ağ erişimi olmadan.</string>
+    <string name="about_firmware">Nitrokey 3 donanım yazılımı %1$s, Nitrokey GmbH ve bileşenlerinin yazarları tarafından: MIT, bileşenleri kendi lisanslarıyla, yayımlandığı haliyle.</string>
+    <string name="about_firmware_licences">Donanım yazılımının lisanslarını oku</string>
+    <string name="about_firmware_home">Donanım yazılımının sayfasını gör</string>
 </resources>

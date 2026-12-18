@@ -24,6 +24,10 @@ class Firmware private constructor(val version: Version, private val images: Map
         const val ASSET = "nitrokey3/firmware-nk3-v2.0.0.zip"
         const val SHA256 = "3f2338c20e72ec4832ef5dedc3b12e1e3636c15aed67257d351ec34a4159b98f"
 
+        /** The release carried, for the pages; and its licensing notice, as Nitrokey ships it. */
+        const val CARRIED = "2.0.0"
+        const val NOTICE = "nitrokey3/firmware-nk3-v2.0.0.license.txt"
+
         /**
          * The hash of the four root keys an LPC55 image of Nitrokey's is
          * signed under (nitrokey/trussed/_bootloader/lpc55.py): the chip's

@@ -54,4 +54,17 @@
     <string name="no_bootloader">Ключ перезапустился, но так и не появился в загрузчике: ничего не записано. Отключите его, подключите снова и начните заново.</string>
     <string name="nrf52_untried">fookeys уже умеет читать Nitrokey 3A mini, но ещё ни одного не обновил: это обновление отключено, пока его не испытают на настоящем ключе.</string>
     <string name="nrf52_migration">Во время обновления его хранилище будет перенесено: в нём должно быть не больше 45 резидентных ключей, а первый запуск может занять до 3 минут. Не отключайте его, пока горит индикатор.</string>
+    <string name="language_tag">ru</string>
+    <string name="about_title">О программе</string>
+    <string name="about_news">Что нового</string>
+    <string name="about_copyright">Авторские права</string>
+    <string name="about_licence">Лицензия</string>
+    <string name="about_licence_body">GNU General Public License, только версия 3 (GPL-3.0-only).</string>
+    <string name="about_source">Вы вправе получить исходный код этого приложения: попросите его у авторов, указанных выше.</string>
+    <string name="about_licence_gnu">Прочитать лицензию GPL-3.0</string>
+    <string name="about_third_party">Сторонние компоненты</string>
+    <string name="about_what">fookeys предназначен для техников: он обновляет Nitrokey 3 до последней стабильной прошивки или восстанавливает ключ, оставшийся в загрузчике, по USB и без доступа к сети.</string>
+    <string name="about_firmware">Прошивка Nitrokey 3 %1$s от Nitrokey GmbH и авторов её компонентов: MIT, компоненты — под собственными лицензиями, в опубликованном виде.</string>
+    <string name="about_firmware_licences">Прочитать лицензии прошивки</string>
+    <string name="about_firmware_home">Открыть страницу прошивки</string>
 </resources>

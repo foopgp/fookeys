@@ -1,0 +1,5 @@
+Primeira versão.
+• Lê uma Nitrokey 3 por USB: o seu firmware e o seu chip.
+• Leva uma Nitrokey 3 NFC (A ou C) ao firmware 2.0.0, a versão estável mais recente da Nitrokey, incluída na aplicação: não é preciso rede.
+• Repara uma chave que ficou no seu carregador de arranque.
+• Lê a Nitrokey 3A mini; a sua atualização virá depois de experimentada numa chave real.

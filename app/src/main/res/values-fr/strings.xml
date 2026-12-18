@@ -54,4 +54,17 @@
     <string name="no_bootloader">La clé a redémarré, mais ne s\'est jamais présentée dans son chargeur d\'amorçage : rien n\'a été écrit. Débranchez-la, rebranchez-la, et recommencez.</string>
     <string name="nrf52_untried">fookeys sait lire une Nitrokey 3A mini, mais n\'en a encore jamais mis à jour : cette mise à jour reste désactivée tant qu\'elle n\'a pas été essayée sur une vraie clé.</string>
     <string name="nrf52_migration">Son stockage sera migré pendant cette mise à jour : il ne doit pas contenir plus de 45 clés résidentes, et son premier démarrage peut prendre jusqu\'à 3 minutes. Ne la débranchez jamais tant que son voyant est allumé.</string>
+    <string name="language_tag">fr</string>
+    <string name="about_title">À propos</string>
+    <string name="about_news">Nouveautés</string>
+    <string name="about_copyright">Droits d\'auteur</string>
+    <string name="about_licence">Licence</string>
+    <string name="about_licence_body">GNU General Public License, version 3 uniquement (GPL-3.0-only).</string>
+    <string name="about_source">Vous avez le droit d\'obtenir le code source correspondant à cette application : demandez-le aux auteurs ci-dessus.</string>
+    <string name="about_licence_gnu">Lire la licence GPL-3.0</string>
+    <string name="about_third_party">Composants tiers</string>
+    <string name="about_what">fookeys s\'adresse aux techniciens : il met une Nitrokey 3 au dernier firmware stable, ou répare une clé restée dans son chargeur d\'amorçage, par USB et sans accès au réseau.</string>
+    <string name="about_firmware">Le firmware Nitrokey 3 %1$s, de Nitrokey GmbH et des auteurs de ses composants : MIT, ses composants sous leurs propres licences, tel que publié.</string>
+    <string name="about_firmware_licences">Lire les licences du firmware</string>
+    <string name="about_firmware_home">Voir la page du firmware</string>
 </resources>
