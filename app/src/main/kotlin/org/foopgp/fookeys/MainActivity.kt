@@ -261,6 +261,7 @@ class MainActivity : Activity() {
                         {
                             when (it) {
                                 is Update.NotTouched -> getString(R.string.not_touched)
+                                is Update.NoBootloader -> getString(R.string.no_bootloader)
                                 is Update.Still -> getString(R.string.still_old, it.version)
                                 else -> getString(R.string.update_failed, it.message ?: it.javaClass.simpleName)
                             }

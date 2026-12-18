@@ -52,4 +52,5 @@
     <string name="not_touched">La clé n\'a pas été touchée à temps : rien n\'a changé.</string>
     <string name="still_old">Le firmware a été écrit, mais la clé indique encore %1$s.</string>
     <string name="update_failed">La mise à jour a échoué : %1$s</string>
+    <string name="no_bootloader">La clé a redémarré, mais ne s\'est jamais présentée dans son chargeur d\'amorçage : rien n\'a été écrit. Débranchez-la, rebranchez-la, et recommencez.</string>
 </resources>

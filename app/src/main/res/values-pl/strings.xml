@@ -52,4 +52,5 @@
     <string name="not_touched">Klucz nie został dotknięty na czas: nic się nie zmieniło.</string>
     <string name="still_old">Firmware został zapisany, ale klucz nadal podaje %1$s.</string>
     <string name="update_failed">Aktualizacja nie powiodła się: %1$s</string>
+    <string name="no_bootloader">Klucz uruchomił się ponownie, ale nie pojawił się w bootloaderze: nic nie zostało zapisane. Odłącz go, podłącz ponownie i zacznij od nowa.</string>
 </resources>

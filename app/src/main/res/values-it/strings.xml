@@ -52,4 +52,5 @@
     <string name="not_touched">La chiave non è stata toccata in tempo: nulla è cambiato.</string>
     <string name="still_old">Il firmware è stato scritto, ma la chiave indica ancora %1$s.</string>
     <string name="update_failed">L\'aggiornamento non è riuscito: %1$s</string>
+    <string name="no_bootloader">La chiave si è riavviata, ma non si è mai presentata nel suo bootloader: non è stato scritto nulla. Scollegala, ricollegala e ricomincia.</string>
 </resources>

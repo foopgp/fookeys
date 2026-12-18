@@ -25,6 +25,9 @@ class Update(
 
     class NotTouched : IOException("not confirmed by a touch")
     class Gone(what: String) : IOException("$what did not show up")
+
+    /** Rebooted for the update, the key never came back as its bootloader: nothing written. */
+    class NoBootloader : IOException("the bootloader did not show up")
     class Still(val version: String) : IOException("the key still says $version")
 
     private val usb = context.getSystemService(UsbManager::class.java)
@@ -51,7 +54,7 @@ class Update(
             Thread.sleep(1000)
         }
         said(Step.BOOTLOADER, 0, 0)
-        val bootloader = (from as? Plugged.Lpc55Bootloader)?.device ?: await(Plugged.PID_NK3_LPC55_BOOTLOADER, 40) ?: throw Gone("the bootloader")
+        val bootloader = (from as? Plugged.Lpc55Bootloader)?.device ?: await(Plugged.PID_NK3_LPC55_BOOTLOADER, 40) ?: throw NoBootloader()
         said(Step.ACCESS, 0, 0)
         access(bootloader)
         val mboot = Mboot.open(usb, bootloader) ?: throw IOException("the bootloader cannot be opened")

@@ -52,4 +52,5 @@
     <string name="not_touched">Anahtara zamanında dokunulmadı: hiçbir şey değişmedi.</string>
     <string name="still_old">Donanım yazılımı yazıldı ama anahtar hâlâ %1$s bildiriyor.</string>
     <string name="update_failed">Güncelleme başarısız oldu: %1$s</string>
+    <string name="no_bootloader">Anahtar yeniden başladı ama önyükleyicisinde hiç görünmedi: hiçbir şey yazılmadı. Çıkarın, yeniden takın ve baştan başlayın.</string>
 </resources>

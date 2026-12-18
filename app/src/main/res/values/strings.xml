@@ -54,4 +54,5 @@
     <string name="not_touched">The key was not touched in time: nothing changed.</string>
     <string name="still_old">The firmware was written, but the key still says %1$s.</string>
     <string name="update_failed">The update failed: %1$s</string>
+    <string name="no_bootloader">The key restarted, but never showed itself in its bootloader: nothing was written. Unplug it, plug it in again, and start over.</string>
 </resources>

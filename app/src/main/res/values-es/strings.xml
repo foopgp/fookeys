@@ -52,4 +52,5 @@
     <string name="not_touched">La llave no se tocó a tiempo: no ha cambiado nada.</string>
     <string name="still_old">El firmware se escribió, pero la llave sigue indicando %1$s.</string>
     <string name="update_failed">La actualización ha fallado: %1$s</string>
+    <string name="no_bootloader">La llave se reinició, pero nunca apareció en su cargador de arranque: no se ha escrito nada. Desconéctela, vuelva a conectarla y empiece de nuevo.</string>
 </resources>
