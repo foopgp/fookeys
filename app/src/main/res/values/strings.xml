@@ -32,7 +32,6 @@
     <string name="up_to_date">Up to date.</string>
     <string name="newer_than_carried">Newer than the firmware available here (%1$s): a firmware cannot be taken back to an older one.</string>
     <string name="no_room_for_migration">Not enough room left in the key\'s internal storage for the migration of version 1.8.2: update it with nitropy, which explains what to do (release notes of 1.8.2).</string>
-    <string name="nrf52_later">Updating the Nitrokey 3A mini will come in a later version of fookeys.</string>
     <string name="carried">Available firmwares</string>
     <string name="carried_one">Nitrokey 3 %1$s, the latest stable release, as Nitrokey published it.</string>
     <string name="carried_broken">The firmware fookeys provides is damaged: %1$s</string>
@@ -55,4 +54,6 @@
     <string name="still_old">The firmware was written, but the key still says %1$s.</string>
     <string name="update_failed">The update failed: %1$s</string>
     <string name="no_bootloader">The key restarted, but never showed itself in its bootloader: nothing was written. Unplug it, plug it in again, and start over.</string>
+    <string name="nrf52_untried">fookeys can already read a Nitrokey 3A mini, but has never updated one: this update stays off until it has been tried on a real key.</string>
+    <string name="nrf52_migration">Its storage will be migrated during this update: it must hold no more than 45 resident keys, and its first start may take up to 3 minutes. Never unplug it while its light is on.</string>
 </resources>

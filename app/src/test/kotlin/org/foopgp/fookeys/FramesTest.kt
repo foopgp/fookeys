@@ -40,3 +40,12 @@ class FramesTest {
         assertEquals("2.0.0", Frames.version("2.0.0".toByteArray()))
     }
 }
+
+class ReleaseTest {
+    @org.junit.Test fun `a descriptor's release reads as major and minor`() {
+        org.junit.Assert.assertEquals(2 to 0, Update.release("2.00"))
+        org.junit.Assert.assertEquals(1 to 7, Update.release("1.07"))
+        org.junit.Assert.assertEquals(null, Update.release("2.0"))
+        org.junit.Assert.assertEquals(null, Update.release(null))
+    }
+}

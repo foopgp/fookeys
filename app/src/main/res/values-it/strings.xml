@@ -30,7 +30,6 @@
     <string name="up_to_date">Aggiornata.</string>
     <string name="newer_than_carried">Più recente del firmware disponibile qui (%1$s): un firmware non può tornare a una versione precedente.</string>
     <string name="no_room_for_migration">Spazio insufficiente nella memoria interna della chiave per la migrazione della versione 1.8.2: aggiornala con nitropy, che spiega come fare (note della versione 1.8.2).</string>
-    <string name="nrf52_later">L\'aggiornamento della Nitrokey 3A mini arriverà in una prossima versione di fookeys.</string>
     <string name="carried">Firmware disponibili</string>
     <string name="carried_one">Nitrokey 3 %1$s, l\'ultima versione stabile, come Nitrokey l\'ha pubblicata.</string>
     <string name="carried_broken">Il firmware fornito da fookeys è danneggiato: %1$s</string>
@@ -53,4 +52,6 @@
     <string name="still_old">Il firmware è stato scritto, ma la chiave indica ancora %1$s.</string>
     <string name="update_failed">L\'aggiornamento non è riuscito: %1$s</string>
     <string name="no_bootloader">La chiave si è riavviata, ma non si è mai presentata nel suo bootloader: non è stato scritto nulla. Scollegala, ricollegala e ricomincia.</string>
+    <string name="nrf52_untried">fookeys sa già leggere una Nitrokey 3A mini, ma non ne ha ancora aggiornata nessuna: questo aggiornamento resta disattivato finché non sarà provato su una chiave reale.</string>
+    <string name="nrf52_migration">La sua memoria sarà migrata durante questo aggiornamento: non deve contenere più di 45 chiavi residenti, e il primo avvio può richiedere fino a 3 minuti. Non scollegarla mai finché la sua spia è accesa.</string>
 </resources>

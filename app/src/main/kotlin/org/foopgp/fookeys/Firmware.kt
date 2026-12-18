@@ -14,13 +14,10 @@ import java.util.zip.ZipInputStream
  * first against the SHA-256 GitHub gives for the release's asset: whatever
  * is carried is exactly what was published.
  */
-class Firmware private constructor(val version: Version, private val images: Map<String, ByteArray>) {
+class Firmware private constructor(val version: Version, private val images: Map<String, ByteArray>, val nrf52: Dfu.Image) {
 
     /** The LPC55 image, an NXP SB2.1 file: the NFC variants. */
     val lpc55: ByteArray get() = images.getValue("lpc55")
-
-    /** The nRF52 image, a Nordic DFU package: the 3A mini. */
-    val nrf52: ByteArray get() = images.getValue("nrf52")
 
     companion object {
         /** The latest stable release, as GitHub publishes it (Nitrokey/nitrokey-3-firmware, v2.0.0, 2026-11-24). */
@@ -63,7 +60,8 @@ class Firmware private constructor(val version: Version, private val images: Map
                 "nrf52" to checked(field(manifest, "nrf52") ?: throw IOException("firmware container: no nRF52 image")),
             )
             Sb2.check(images.getValue("lpc55"), version)
-            return Firmware(version, images)
+            // The nRF52 image: a Nordic DFU package, its init packet signed by Nitrokey.
+            return Firmware(version, images, Dfu.image(images.getValue("nrf52"), version))
         }
 
         /** A string field of the manifest, wherever it is: its names are all distinct. */

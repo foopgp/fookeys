@@ -70,13 +70,15 @@ class MainActivity : Activity() {
         Edges.fit(this)
         val usbFilter = IntentFilter(UsbManager.ACTION_USB_DEVICE_DETACHED).apply { addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED) }
         val asked = IntentFilter(ASKED)
-        if (Build.VERSION.SDK_INT >= 33) {
-            registerReceiver(plugging, usbFilter, RECEIVER_NOT_EXPORTED)
-            registerReceiver(granted, asked, RECEIVER_NOT_EXPORTED)
-        } else {
-            registerReceiver(plugging, usbFilter)
-            registerReceiver(granted, asked)
-        }
+        listen(plugging, usbFilter)
+        listen(granted, asked)
+    }
+
+    /** Before Android 13 a receiver cannot be closed to other apps: no flag to say so. */
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
+    private fun listen(receiver: BroadcastReceiver, filter: IntentFilter) {
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
+        else registerReceiver(receiver, filter)
     }
 
     override fun onDestroy() {
@@ -101,10 +103,24 @@ class MainActivity : Activity() {
         draw()
     }
 
-    /** Leaving the page during an update would not stop it: back is refused meanwhile. */
+    /**
+     * Leaving the page during an update would not stop it: back is refused
+     * meanwhile. From Android 13 the back gesture no longer goes through
+     * onBackPressed, but through the callbacks registered while it lasts.
+     */
     @Deprecated("Deprecated in Java")
+    @android.annotation.SuppressLint("GestureBackNavigation")
     override fun onBackPressed() {
         if (!updating) @Suppress("DEPRECATION") super.onBackPressed()
+    }
+
+    private val backHeld: Any? = if (Build.VERSION.SDK_INT >= 33) android.window.OnBackInvokedCallback { } else null
+
+    private fun holdBack(held: Boolean) {
+        if (Build.VERSION.SDK_INT < 33) return
+        val callback = backHeld as android.window.OnBackInvokedCallback
+        if (held) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback)
+        else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback)
     }
 
     private fun draw() {
@@ -141,11 +157,11 @@ class MainActivity : Activity() {
         when (one) {
             is Plugged.Lpc55Bootloader -> {
                 column.addView(Look.words(this, getString(R.string.plugged_bootloader_note), size = 14f, muted = true))
-                if (carried != null) column.addView(Look.button(this, getString(R.string.repair, carried.version.toString())) { confirm(one, carried, R.string.confirm_repair) })
+                if (carried != null) column.addView(Look.button(this, getString(R.string.repair, carried.version.toString())) { confirm(one, Update.Chip.LPC55, null, carried, R.string.confirm_repair) })
             }
             is Plugged.Nrf52Bootloader -> {
                 column.addView(Look.words(this, getString(R.string.plugged_bootloader_note), size = 14f, muted = true))
-                column.addView(Look.words(this, getString(R.string.nrf52_later), size = 14f, muted = true))
+                if (carried != null) offer(getString(R.string.repair, carried.version.toString()), Update.Chip.NRF52) { confirm(one, Update.Chip.NRF52, null, carried, R.string.confirm_repair) }
             }
             is Plugged.Key -> when (val known = read[one.device.deviceName]) {
                 null -> {
@@ -170,20 +186,29 @@ class MainActivity : Activity() {
         }
         column.addView(Look.words(this, getString(R.string.key_read, known.version.toString(), chip)))
         if (carried == null) return
-        if (known.status?.variant != Ctaphid.Status.Variant.LPC55) {
-            if (known.status?.variant == Ctaphid.Status.Variant.NRF52) column.addView(Look.words(this, getString(R.string.nrf52_later), size = 14f, muted = true))
-            return
+        val kind = when (known.status?.variant) {
+            Ctaphid.Status.Variant.LPC55 -> Update.Chip.LPC55
+            Ctaphid.Status.Variant.NRF52 -> Update.Chip.NRF52
+            else -> return
         }
+        if (Update.nrf52Migrates(known.version, kind)) column.addView(Look.words(this, getString(R.string.nrf52_migration), size = 14f).apply { setTextColor(Look.RED) })
         when (Update.refused(known.version, carried.version, known.status.ifsBlocks)) {
             Update.Refusal.NEWER -> column.addView(Look.words(this, getString(R.string.newer_than_carried, carried.version.toString()), size = 14f, muted = true))
             Update.Refusal.NO_ROOM -> column.addView(Look.words(this, getString(R.string.no_room_for_migration), size = 14f).apply { setTextColor(Look.RED) })
             null -> if (known.version.core() == carried.version.core()) {
                 column.addView(Look.words(this, getString(R.string.up_to_date), size = 14f, muted = true))
-                column.addView(Look.button(this, getString(R.string.reinstall, carried.version.toString())) { confirm(one, carried, R.string.confirm_reinstall) })
+                offer(getString(R.string.reinstall, carried.version.toString()), kind) { confirm(one, kind, known.version, carried, R.string.confirm_reinstall) }
             } else {
-                column.addView(Look.button(this, getString(R.string.update_to, carried.version.toString())) { confirm(one, carried, R.string.confirm_update) })
+                offer(getString(R.string.update_to, carried.version.toString()), kind) { confirm(one, kind, known.version, carried, R.string.confirm_update) }
             }
         }
+    }
+
+    /** An update's button: greyed for the 3A mini until its update is tried on a key, and why, under it. */
+    private fun offer(label: String, chip: Update.Chip, then: () -> Unit) {
+        val open = chip == Update.Chip.LPC55 || Update.NRF52_TRIED
+        column.addView(Look.button(this, label) { then() }.apply { isEnabled = open ; if (!open) alpha = 0.45f })
+        if (!open) column.addView(Look.words(this, getString(R.string.nrf52_untried), size = 14f, muted = true))
     }
 
     /** The firmware the application carries, said at the foot of the page. */
@@ -215,16 +240,17 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun confirm(from: Plugged, carried: Firmware, words: Int) {
+    private fun confirm(from: Plugged, chip: Update.Chip, current: Version?, carried: Firmware, words: Int) {
         AlertDialog.Builder(this)
             .setMessage(getString(words, carried.version.toString()))
-            .setPositiveButton(R.string.go) { _, _ -> update(from, carried) }
+            .setPositiveButton(R.string.go) { _, _ -> update(from, chip, current, carried) }
             .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
-    private fun update(from: Plugged, carried: Firmware) {
+    private fun update(from: Plugged, chip: Update.Chip, current: Version?, carried: Firmware) {
         updating = true
+        holdBack(true)
         outcome = null
         progress = null
         done = 0
@@ -254,6 +280,7 @@ class MainActivity : Activity() {
             ended = { result ->
                 main.post {
                     updating = false
+                    holdBack(false)
                     window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     read.clear()
                     outcome = result.fold(
@@ -270,7 +297,7 @@ class MainActivity : Activity() {
                     draw()
                 }
             },
-        ).start(from)
+        ).start(from, chip, current)
     }
 
     /** Access to the key, asked of Android when not yet given: its answer comes to [granted]. */

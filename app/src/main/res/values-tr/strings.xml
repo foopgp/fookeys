@@ -30,7 +30,6 @@
     <string name="up_to_date">Güncel.</string>
     <string name="newer_than_carried">Burada sunulan donanım yazılımından (%1$s) daha yeni: bir donanım yazılımı eski bir sürüme geri döndürülemez.</string>
     <string name="no_room_for_migration">Anahtarın iç belleğinde 1.8.2 sürümünün geçişi için yeterli yer yok: anahtarı, ne yapılacağını açıklayan nitropy ile güncelleyin (1.8.2 sürüm notları).</string>
-    <string name="nrf52_later">Nitrokey 3A mini güncellemesi fookeys\'in sonraki bir sürümünde gelecek.</string>
     <string name="carried">Kullanılabilir donanım yazılımları</string>
     <string name="carried_one">Nitrokey 3 %1$s, Nitrokey\'in yayımladığı haliyle en son kararlı sürüm.</string>
     <string name="carried_broken">fookeys\'in sağladığı donanım yazılımı bozuk: %1$s</string>
@@ -53,4 +52,6 @@
     <string name="still_old">Donanım yazılımı yazıldı ama anahtar hâlâ %1$s bildiriyor.</string>
     <string name="update_failed">Güncelleme başarısız oldu: %1$s</string>
     <string name="no_bootloader">Anahtar yeniden başladı ama önyükleyicisinde hiç görünmedi: hiçbir şey yazılmadı. Çıkarın, yeniden takın ve baştan başlayın.</string>
+    <string name="nrf52_untried">fookeys bir Nitrokey 3A mini\'yi okuyabiliyor ama henüz hiçbirini güncellemedi: bu güncelleme gerçek bir anahtarda denenene kadar kapalı kalır.</string>
+    <string name="nrf52_migration">Bu güncelleme sırasında depolaması taşınacak: en fazla 45 yerleşik anahtar içermeli ve ilk açılışı 3 dakikaya kadar sürebilir. Işığı yanarken asla çıkarmayın.</string>
 </resources>

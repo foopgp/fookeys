@@ -30,7 +30,6 @@
     <string name="up_to_date">Aktuell.</string>
     <string name="newer_than_carried">Neuer als die hier verfügbare Firmware (%1$s): Eine Firmware lässt sich nicht auf eine ältere zurücksetzen.</string>
     <string name="no_room_for_migration">Nicht genug Platz im internen Speicher des Schlüssels für die Migration der Version 1.8.2: Aktualisieren Sie ihn mit nitropy, das die Schritte erklärt (Versionshinweise zu 1.8.2).</string>
-    <string name="nrf52_later">Die Aktualisierung des Nitrokey 3A mini kommt in einer späteren Version von fookeys.</string>
     <string name="carried">Verfügbare Firmwares</string>
     <string name="carried_one">Nitrokey 3 %1$s, die neueste stabile Version, wie Nitrokey sie veröffentlicht hat.</string>
     <string name="carried_broken">Die von fookeys bereitgestellte Firmware ist beschädigt: %1$s</string>
@@ -53,4 +52,6 @@
     <string name="still_old">Die Firmware wurde geschrieben, aber der Schlüssel meldet noch %1$s.</string>
     <string name="update_failed">Die Aktualisierung ist fehlgeschlagen: %1$s</string>
     <string name="no_bootloader">Der Schlüssel hat neu gestartet, sich aber nie in seinem Bootloader gezeigt: Nichts wurde geschrieben. Ziehen Sie ihn ab, stecken Sie ihn wieder ein und beginnen Sie von vorn.</string>
+    <string name="nrf52_untried">fookeys kann einen Nitrokey 3A mini bereits auslesen, hat aber noch keinen aktualisiert: Diese Aktualisierung bleibt gesperrt, bis sie an einem echten Schlüssel erprobt wurde.</string>
+    <string name="nrf52_migration">Sein Speicher wird bei dieser Aktualisierung migriert: Er darf höchstens 45 residente Schlüssel enthalten, und der erste Start kann bis zu 3 Minuten dauern. Ziehen Sie ihn nie ab, solange seine Leuchte an ist.</string>
 </resources>

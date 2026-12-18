@@ -30,7 +30,6 @@
     <string name="up_to_date">Актуальна.</string>
     <string name="newer_than_carried">Новее прошивки, доступной здесь (%1$s): прошивку нельзя вернуть к более старой версии.</string>
     <string name="no_room_for_migration">Во внутренней памяти ключа недостаточно места для миграции версии 1.8.2: обновите его с помощью nitropy, где описано, что делать (заметки к версии 1.8.2).</string>
-    <string name="nrf52_later">Обновление Nitrokey 3A mini появится в следующей версии fookeys.</string>
     <string name="carried">Доступные прошивки</string>
     <string name="carried_one">Nitrokey 3 %1$s, последняя стабильная версия, в том виде, в каком её опубликовала Nitrokey.</string>
     <string name="carried_broken">Прошивка, которую предоставляет fookeys, повреждена: %1$s</string>
@@ -53,4 +52,6 @@
     <string name="still_old">Прошивка записана, но ключ всё ещё сообщает %1$s.</string>
     <string name="update_failed">Обновление не удалось: %1$s</string>
     <string name="no_bootloader">Ключ перезапустился, но так и не появился в загрузчике: ничего не записано. Отключите его, подключите снова и начните заново.</string>
+    <string name="nrf52_untried">fookeys уже умеет читать Nitrokey 3A mini, но ещё ни одного не обновил: это обновление отключено, пока его не испытают на настоящем ключе.</string>
+    <string name="nrf52_migration">Во время обновления его хранилище будет перенесено: в нём должно быть не больше 45 резидентных ключей, а первый запуск может занять до 3 минут. Не отключайте его, пока горит индикатор.</string>
 </resources>
