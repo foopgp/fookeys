@@ -65,13 +65,14 @@ class Ctaphid private constructor(
     }
 
     /** What STATUS says (admin_app.py): flags, room left, the chip. */
-    class Status(val initStatus: Int, val variant: Variant?) {
+    class Status(val initStatus: Int, val ifsBlocks: Int?, val variant: Variant?) {
         enum class Variant { USBIP, LPC55, NRF52 }
         companion object {
             fun of(reply: ByteArray): Status? {
                 if (reply.isEmpty()) return null
                 val variant = if (reply.size >= 5) Variant.entries.getOrNull(reply[4].toInt() and 0xFF) else null
-                return Status(reply[0].toInt() and 0xFF, variant)
+                val ifs = if (reply.size >= 4) reply[1].toInt() and 0xFF else null
+                return Status(reply[0].toInt() and 0xFF, ifs, variant)
             }
         }
     }
