@@ -114,4 +114,10 @@
     <string name="uif_on">Activé</string>
     <string name="uif_forever">Permanent</string>
     <string name="uif_forever_confirm">« Permanent » ne s\'annule pas : la carte demandera un appui jusqu\'à la réinitialisation de son application OpenPGP, qui efface ses clés.\n\nContinuer ?</string>
+    <string name="page_home">Accueil</string>
+    <string name="home_what">fookeys fait les opérations avancées sur les clés de sécurité. Elle s\'adresse aux techniciens.</string>
+    <string name="home_usb">Elle ne lit et n\'écrit les clés qu\'en USB : jamais en NFC, et sans accès au réseau.</string>
+    <string name="home_card">Vérifier ou changer le PIN Admin d\'une carte OpenPGP, et choisir quand elle demande un appui (UIF).</string>
+    <string name="home_nitrokey">Mettre une Nitrokey 3 au dernier firmware stable, ou réparer celle restée dans son bootloader.</string>
+    <string name="home_conf">Choisir la langue et le thème.</string>
 </resources>

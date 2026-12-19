@@ -12,13 +12,20 @@
         android:theme="@style/Pages">
 
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:launchMode="singleTask">
+            android:name=".HomeActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <!-- Opened by a key plugged in in its bootloader, too. -->
+        <activity
+            android:name=".NitrokeyActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:parentActivityName=".HomeActivity">
             <intent-filter>
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
             </intent-filter>
@@ -30,21 +37,21 @@
         <activity
             android:name=".CardActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".HomeActivity" />
 
         <activity
             android:name=".ConfActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".HomeActivity" />
 
         <activity
             android:name=".AboutActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".HomeActivity" />
 
         <activity
             android:name=".NewsActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".HomeActivity" />
     </application>
 </manifest>

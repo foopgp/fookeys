@@ -97,7 +97,7 @@ object Look {
 
     /**
      * The bar of a page: its title in orange, between two chevrons on the
-     * three pages of the row, which do what the finger does. The title
+     * four pages of the row, which do what the finger does. The title
      * pressed opens the menu ⋮.
      */
     fun bar(activity: Activity, title: CharSequence, back: Boolean) {

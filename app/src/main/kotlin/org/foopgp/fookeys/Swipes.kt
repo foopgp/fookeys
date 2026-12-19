@@ -14,8 +14,8 @@ import android.widget.TextView
 /**
  * Moving between pages with a finger, as foodjis and foomms do.
  *
- * The three pages of the menu are a row, a ring walked left and right (see
- * [Menus]). Every page but the Nitrokey one is also left by the top: the head
+ * The four pages of the menu are a row, a ring walked left and right (see
+ * [Menus]). Every page but the home page is also left by the top: the head
  * pulled down goes back to where it was opened from. The configuration, what the application is
  * and what changed are a column, a ring walked downwards only: the foot
  * pushed up -- or the line pinned there pressed -- goes to the page under.
@@ -83,10 +83,10 @@ object Swipes {
 
     fun watch(activity: Activity) = Watcher(activity)
 
-    /** Back to the page underneath, the leaving one sliding down; the Nitrokey page has none, and stays. */
+    /** Back to the page underneath, the leaving one sliding down; the home page has none, and stays, as does an update under way. */
     fun leave(activity: Activity): Boolean {
-        if (activity is MainActivity) return false
-        if (activity.isTaskRoot) activity.startActivity(Intent(activity, MainActivity::class.java))
+        if (activity is HomeActivity || (activity as? NitrokeyActivity)?.updating == true) return false
+        if (activity.isTaskRoot) activity.startActivity(Intent(activity, HomeActivity::class.java))
         activity.finish()
         @Suppress("DEPRECATION")
         activity.overridePendingTransition(0, R.anim.slide_out_down)

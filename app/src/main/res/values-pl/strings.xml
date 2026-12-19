@@ -114,4 +114,10 @@
     <string name="uif_on">Wł.</string>
     <string name="uif_forever">Na stałe</string>
     <string name="uif_forever_confirm">Ustawienia „Na stałe” nie można cofnąć: karta będzie wymagać dotknięcia aż do zresetowania aplikacji OpenPGP, które usuwa jej klucze.\n\nKontynuować?</string>
+    <string name="page_home">Strona główna</string>
+    <string name="home_what">fookeys wykonuje zaawansowane operacje na kluczach bezpieczeństwa. Jest dla techników.</string>
+    <string name="home_usb">Odczytuje i zapisuje klucze tylko przez USB: nigdy przez NFC i bez dostępu do sieci.</string>
+    <string name="home_card">Sprawdzenie lub zmiana PIN-u Admin karty OpenPGP i wybór, kiedy wymaga ona dotknięcia (UIF).</string>
+    <string name="home_nitrokey">Aktualizacja Nitrokey 3 do najnowszego stabilnego firmware\'u lub naprawa klucza, który pozostał w bootloaderze.</string>
+    <string name="home_conf">Wybór języka i motywu.</string>
 </resources>

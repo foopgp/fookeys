@@ -114,4 +114,10 @@
     <string name="uif_on">Ενεργό</string>
     <string name="uif_forever">Μόνιμο</string>
     <string name="uif_forever_confirm">Το «Μόνιμο» δεν αναιρείται: η κάρτα θα ζητά άγγιγμα μέχρι την επαναφορά της εφαρμογής OpenPGP, που διαγράφει τα κλειδιά της.\n\nΣυνέχεια;</string>
+    <string name="page_home">Αρχική</string>
+    <string name="home_what">Το fookeys εκτελεί τις προχωρημένες λειτουργίες στα κλειδιά ασφαλείας. Απευθύνεται σε τεχνικούς.</string>
+    <string name="home_usb">Διαβάζει και γράφει τα κλειδιά μόνο μέσω USB: ποτέ μέσω NFC και χωρίς πρόσβαση στο δίκτυο.</string>
+    <string name="home_card">Επαλήθευση ή αλλαγή του PIN Admin μιας κάρτας OpenPGP και επιλογή του πότε ζητά άγγιγμα (UIF).</string>
+    <string name="home_nitrokey">Ενημέρωση ενός Nitrokey 3 στο τελευταίο σταθερό firmware ή επιδιόρθωση ενός που έμεινε στον bootloader του.</string>
+    <string name="home_conf">Επιλογή γλώσσας και θέματος.</string>
 </resources>

@@ -114,4 +114,10 @@
     <string name="uif_on">Вкл.</string>
     <string name="uif_forever">Навсегда</string>
     <string name="uif_forever_confirm">«Навсегда» нельзя отменить: карта будет требовать касания до сброса приложения OpenPGP, который стирает её ключи.\n\nПродолжить?</string>
+    <string name="page_home">Главная</string>
+    <string name="home_what">fookeys выполняет расширенные операции с ключами безопасности. Он предназначен для техников.</string>
+    <string name="home_usb">Он читает и записывает ключи только по USB: никогда по NFC и без доступа к сети.</string>
+    <string name="home_card">Проверить или сменить PIN Admin карты OpenPGP и выбрать, когда она требует касания (UIF).</string>
+    <string name="home_nitrokey">Обновить Nitrokey 3 до последней стабильной прошивки или восстановить ключ, оставшийся в загрузчике.</string>
+    <string name="home_conf">Выбрать язык и тему.</string>
 </resources>

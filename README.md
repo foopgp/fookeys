@@ -11,13 +11,14 @@ travel inside the application; it has no network permission.
 Then: change the Admin PIN of an **OpenPGP card** (a Nitrokey 3, a YubiKey or
 another), and the flags that make it wait for a touch.
 
-Three pages side by side, a ring walked left and right, listed in the menu:
+Four pages side by side, a ring walked left and right, listed in the menu:
 
-- **Nitrokey 3**: the key plugged in, its state, and its update.
+- **Home**: what the application does, and a button to each of the others.
 - **OpenPGP Card Application**: the Admin PIN, verified or changed (the new one
   is eight digits); the User Interaction Flags (DO D6, D7 and D8 of the OpenPGP
   card specification 3.4), read and set to off, on or
   permanent. A card that wants its PINs derived (KDF, DO F9) is read only.
+- **Nitrokey 3**: the key plugged in, its state, and its update.
 - **Configuration**.
 
 Under the last:

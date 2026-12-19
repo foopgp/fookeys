@@ -117,4 +117,10 @@
     <string name="uif_on">On</string>
     <string name="uif_forever">Permanent</string>
     <string name="uif_forever_confirm">“Permanent” cannot be undone: the card will ask for a touch until its OpenPGP application is reset, which erases its keys.\n\nContinue?</string>
+    <string name="page_home">Home</string>
+    <string name="home_what">fookeys does the advanced operations on security keys. It is for technicians.</string>
+    <string name="home_usb">It reads and writes keys over USB only: never over NFC, and without network access.</string>
+    <string name="home_card">Verify or change the Admin PIN of an OpenPGP card, and choose when it asks for a touch (UIF).</string>
+    <string name="home_nitrokey">Bring a Nitrokey 3 to the latest stable firmware, or repair one left in its bootloader.</string>
+    <string name="home_conf">Choose the language and the theme.</string>
 </resources>

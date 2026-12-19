@@ -114,4 +114,10 @@
     <string name="uif_on">Açık</string>
     <string name="uif_forever">Kalıcı</string>
     <string name="uif_forever_confirm">“Kalıcı” geri alınamaz: kart, OpenPGP uygulaması sıfırlanana kadar dokunma ister; sıfırlama ise anahtarlarını siler.\n\nDevam edilsin mi?</string>
+    <string name="page_home">Ana sayfa</string>
+    <string name="home_what">fookeys, güvenlik anahtarlarında gelişmiş işlemleri yapar. Teknisyenler içindir.</string>
+    <string name="home_usb">Anahtarları yalnızca USB üzerinden okur ve yazar: asla NFC ile değil ve ağ erişimi olmadan.</string>
+    <string name="home_card">Bir OpenPGP kartının Admin PIN\'ini doğrulamak veya değiştirmek ve ne zaman dokunma isteyeceğini seçmek (UIF).</string>
+    <string name="home_nitrokey">Bir Nitrokey 3\'ü en son kararlı aygıt yazılımına getirmek veya bootloader\'ında kalmış olanı onarmak.</string>
+    <string name="home_conf">Dili ve temayı seçmek.</string>
 </resources>

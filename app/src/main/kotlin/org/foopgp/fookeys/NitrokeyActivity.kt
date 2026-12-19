@@ -17,7 +17,7 @@ import android.widget.ProgressBar
 import android.widget.ScrollView
 
 /** The Nitrokey page: which Nitrokey 3 is plugged in, its firmware, and its update. */
-class MainActivity : Activity() {
+class NitrokeyActivity : Activity() {
 
     private lateinit var column: LinearLayout
     private var darkWhenBuilt = false
