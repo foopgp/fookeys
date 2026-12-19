@@ -30,16 +30,21 @@ object PinDialog {
     fun change(activity: Activity, title: String, text: String, then: (String, String) -> Unit) = show(activity, title, text, true, then)
 
     private fun show(activity: Activity, title: String, text: String, changing: Boolean, then: (String, String) -> Unit) {
-        val old = field(activity, R.string.admin_current, OpenPgpCard.ADMIN_MAX)
-        val new = field(activity, R.string.admin_new, NEW_DIGITS)
-        val again = field(activity, R.string.admin_again, NEW_DIGITS)
+        val old = field(activity, OpenPgpCard.ADMIN_MAX)
+        val new = field(activity, NEW_DIGITS)
+        val again = field(activity, NEW_DIGITS)
         val differ = Look.words(activity, activity.getString(R.string.admin_differ), size = 14f).apply { setTextColor(Look.RED) ; visibility = View.GONE }
         val form = Look.column(activity).apply {
             if (Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
             addView(Look.heading(activity, title, above = 0))
             if (text.isNotEmpty()) addView(Look.words(activity, text, size = 15f, muted = true))
-            addView(row(activity, old, letters = true))
-            if (changing) { addView(row(activity, new)) ; addView(row(activity, again)) ; addView(differ) }
+            // Above its field rather than inside: a hint is cut where the field ends.
+            fun ask(label: Int, field: EditText, letters: Boolean = false) {
+                addView(Look.words(activity, activity.getString(label), size = 14f).apply { labelFor = field.id ; setPadding(0, Look.dp(context, 10), 0, 0) })
+                addView(row(activity, field, letters))
+            }
+            ask(R.string.admin_current, old, letters = true)
+            if (changing) { ask(R.string.admin_new, new) ; ask(R.string.admin_again, again) ; addView(differ) }
         }
         val dialog = AlertDialog.Builder(activity)
             .setView(android.widget.ScrollView(activity).apply { addView(form) })
@@ -69,8 +74,8 @@ object PinDialog {
         dialog.show()
     }
 
-    private fun field(activity: Activity, label: Int, longest: Int) = EditText(activity).apply {
-        hint = activity.getString(label)
+    private fun field(activity: Activity, longest: Int) = EditText(activity).apply {
+        id = View.generateViewId()
         textSize = 18f
         isSaveEnabled = false
         inputType = DIGITS

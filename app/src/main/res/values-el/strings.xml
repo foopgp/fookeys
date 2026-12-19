@@ -100,6 +100,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">Όταν ένας διακόπτης είναι ενεργός, η κάρτα περιμένει ένα άγγιγμα στο κλειδί ασφαλείας σε κάθε χρήση του αντίστοιχου κλειδιού.</string>
     <string name="uif_why">Εμποδίζουν κακόβουλο λογισμικό να χρησιμοποιήσει την κάρτα εν αγνοία του κατόχου της, αφού έχει εισαχθεί το PIN.</string>
+    <string name="uif_nfc">Δεν ισχύουν μέσω NFC: το πλησίασμα της κάρτας είναι ήδη αλληλεπίδραση του χρήστη.</string>
     <string name="uif_limits">Τα όριά τους: δεν εμποδίζουν αλλοιώσεις από κακόβουλο λογισμικό με αυξημένα δικαιώματα στο σύστημα, για παράδειγμα πριν από μια υπογραφή ή μετά από μια αποκρυπτογράφηση.</string>
     <string name="uif_signature">Υπογραφή</string>
     <string name="uif_decryption">Αποκρυπτογράφηση</string>
@@ -109,4 +110,8 @@
     <string name="uif_applied">Οι διακόπτες άλλαξαν.</string>
     <string name="uif_permanent">Ενεργός μόνιμα: μόνο η επαναφορά της εφαρμογής OpenPGP μπορεί να τον απενεργοποιήσει.</string>
     <string name="uif_none">Αυτή η κάρτα δεν έχει αυτούς τους διακόπτες.</string>
+    <string name="uif_off">Ανενεργό</string>
+    <string name="uif_on">Ενεργό</string>
+    <string name="uif_forever">Μόνιμο</string>
+    <string name="uif_forever_confirm">Το «Μόνιμο» δεν αναιρείται: η κάρτα θα ζητά άγγιγμα μέχρι την επαναφορά της εφαρμογής OpenPGP, που διαγράφει τα κλειδιά της.\n\nΣυνέχεια;</string>
 </resources>

@@ -73,6 +73,24 @@ object Look {
         setOnClickListener(then)
     }
 
+    /** A few states in a row, the one in force on the orange of what is pressed. */
+    fun <T> choice(context: Context, labels: Map<T, String>, now: T, open: Boolean = true, then: (T) -> Unit): LinearLayout = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        if (!open) alpha = 0.45f
+        for ((one, label) in labels) {
+            addView(
+                button(context, label) { if (one != now) then(one) }.apply {
+                    isEnabled = open
+                    isSelected = one == now
+                    maxLines = 1
+                    setPadding(dp(context, 4), paddingTop, dp(context, 4), paddingBottom)
+                    if (one == now) { background = buttonFace(context, ORANGE) ; setTextColor(INDIGO) }
+                },
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(context, 6) },
+            )
+        }
+    }
+
     /** A button's face, with a margin drawn in: two buttons one after the other stay apart. */
     fun buttonFace(context: Context, colour: Int): Drawable =
         InsetDrawable(GradientDrawable().apply { setColor(colour) ; cornerRadius = dp(context, 10).toFloat() }, dp(context, 2), dp(context, 3), dp(context, 2), dp(context, 3))

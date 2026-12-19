@@ -100,6 +100,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">Ist ein Schalter eingeschaltet, wartet die Karte bei jeder Verwendung des entsprechenden Schlüssels auf eine Berührung des Sicherheitsschlüssels.</string>
     <string name="uif_why">Sie verhindern, dass Schadsoftware die Karte nach der PIN-Eingabe ohne Wissen des Inhabers benutzt.</string>
+    <string name="uif_nfc">Über NFC gelten sie nicht: Das Heranführen der Karte ist bereits eine Benutzerinteraktion.</string>
     <string name="uif_limits">Ihre Grenzen: Sie verhindern keine Veränderungen durch Schadsoftware mit erhöhten Rechten auf dem System, zum Beispiel vor einer Signatur oder nach einer Entschlüsselung.</string>
     <string name="uif_signature">Signatur</string>
     <string name="uif_decryption">Entschlüsselung</string>
@@ -109,4 +110,8 @@
     <string name="uif_applied">Schalter geändert.</string>
     <string name="uif_permanent">Dauerhaft eingeschaltet: Nur ein Zurücksetzen der OpenPGP-Anwendung kann ihn ausschalten.</string>
     <string name="uif_none">Diese Karte hat diese Schalter nicht.</string>
+    <string name="uif_off">Aus</string>
+    <string name="uif_on">Ein</string>
+    <string name="uif_forever">Dauerhaft</string>
+    <string name="uif_forever_confirm">„Dauerhaft“ lässt sich nicht rückgängig machen: Die Karte verlangt eine Berührung, bis ihre OpenPGP-Anwendung zurückgesetzt wird, was ihre Schlüssel löscht.\n\nFortfahren?</string>
 </resources>

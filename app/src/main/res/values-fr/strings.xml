@@ -100,6 +100,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">Quand un interrupteur est activé, la carte attend un appui du doigt sur la clé de sécurité à chaque usage de la clé correspondante.</string>
     <string name="uif_why">Ils évitent qu\'un logiciel malveillant utilise la carte à l\'insu de son titulaire, une fois le PIN saisi.</string>
+    <string name="uif_nfc">Ils ne s\'appliquent pas en NFC : approcher la carte est déjà une interaction de l\'utilisateur.</string>
     <string name="uif_limits">Leurs limites : ils n\'empêchent pas les altérations par un logiciel malveillant et privilégié présent sur le système, par exemple avant une signature ou après un déchiffrement.</string>
     <string name="uif_signature">Signature</string>
     <string name="uif_decryption">Déchiffrement</string>
@@ -109,4 +110,8 @@
     <string name="uif_applied">Interrupteurs changés.</string>
     <string name="uif_permanent">Activé définitivement : seule une réinitialisation de l\'application OpenPGP peut le désactiver.</string>
     <string name="uif_none">Cette carte n\'a pas ces interrupteurs.</string>
+    <string name="uif_off">Désactivé</string>
+    <string name="uif_on">Activé</string>
+    <string name="uif_forever">Permanent</string>
+    <string name="uif_forever_confirm">« Permanent » ne s\'annule pas : la carte demandera un appui jusqu\'à la réinitialisation de son application OpenPGP, qui efface ses clés.\n\nContinuer ?</string>
 </resources>

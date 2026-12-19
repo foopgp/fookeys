@@ -19,6 +19,9 @@ class OpenPgpCard(private val channel: CardChannel) {
     /** The three keys a touch may be asked for, and the data object that says so (§4.4.3.6). */
     enum class Flag(val tag: Int) { SIGNATURE(0xD6), DECRYPTION(0xD7), AUTHENTICATION(0xD8) }
 
+    /** What a flag may be set to. PERMANENT is not taken back by a write: only a reset of the application does. */
+    enum class Touch(val state: Int) { OFF(0), ON(1), PERMANENT(2) }
+
     /**
      * One flag as the card keeps it: its state, and the byte that names the
      * means of interaction, which is written back as it was read.
@@ -26,14 +29,10 @@ class OpenPgpCard(private val channel: CardChannel) {
      * with a touch that stays good for 15 seconds.
      */
     data class Uif(val state: Int, val means: Int) {
-        val on get() = state != OFF
-        val permanent get() = state == PERMANENT || state == PERMANENT_CACHED
-
-        companion object {
-            const val OFF = 0
-            const val ON = 1
-            const val PERMANENT = 2
-            const val PERMANENT_CACHED = 4
+        val touch get() = when (state) {
+            0 -> Touch.OFF
+            2, 4 -> Touch.PERMANENT
+            else -> Touch.ON
         }
     }
 
@@ -106,14 +105,14 @@ class OpenPgpCard(private val channel: CardChannel) {
     }
 
     /** PUT DATA for the flags (§7.2.8), PW3 presented first; what is on for good is left alone. */
-    fun setFlags(pin: String, wanted: Map<Flag, Boolean>) {
+    fun setFlags(pin: String, wanted: Map<Flag, Touch>) {
         val now = flags()
         verifyAdmin(pin)
         try {
-            for ((flag, on) in wanted) {
+            for ((flag, touch) in wanted) {
                 val uif = now[flag] ?: continue
-                if (uif.permanent || uif.on == on) continue
-                exchange(0xDA, 0x00, flag.tag, byteArrayOf((if (on) Uif.ON else Uif.OFF).toByte(), uif.means.toByte()))
+                if (uif.touch == Touch.PERMANENT || uif.touch == touch) continue
+                exchange(0xDA, 0x00, flag.tag, byteArrayOf(touch.state.toByte(), uif.means.toByte()))
             }
         } finally {
             forgetAdmin()

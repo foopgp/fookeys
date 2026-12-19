@@ -103,6 +103,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">With a flag on, the card waits for a touch on the security key each time it uses the matching key.</string>
     <string name="uif_why">They prevent malicious software from using the card without its holder knowing, once the PIN has been entered.</string>
+    <string name="uif_nfc">They do not apply over NFC: bringing the card close is already a user interaction.</string>
     <string name="uif_limits">Their limits: they do not prevent alterations by malicious software with high privileges on the system, before a signature or after a decryption for example.</string>
     <string name="uif_signature">Signature</string>
     <string name="uif_decryption">Decryption</string>
@@ -112,4 +113,8 @@
     <string name="uif_applied">Flags changed.</string>
     <string name="uif_permanent">On permanently: only a reset of the OpenPGP application can turn it off.</string>
     <string name="uif_none">This card has no such flags.</string>
+    <string name="uif_off">Off</string>
+    <string name="uif_on">On</string>
+    <string name="uif_forever">Permanent</string>
+    <string name="uif_forever_confirm">“Permanent” cannot be undone: the card will ask for a touch until its OpenPGP application is reset, which erases its keys.\n\nContinue?</string>
 </resources>

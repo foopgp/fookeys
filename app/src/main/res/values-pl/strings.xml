@@ -100,6 +100,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">Gdy przełącznik jest włączony, karta czeka na dotknięcie klucza bezpieczeństwa przy każdym użyciu odpowiedniego klucza.</string>
     <string name="uif_why">Zapobiegają użyciu karty przez złośliwe oprogramowanie bez wiedzy posiadacza po wpisaniu PIN-u.</string>
+    <string name="uif_nfc">Nie działają przez NFC: zbliżenie karty jest już działaniem użytkownika.</string>
     <string name="uif_limits">Ich ograniczenia: nie zapobiegają zmianom dokonywanym przez złośliwe oprogramowanie z wysokimi uprawnieniami w systemie, na przykład przed podpisem lub po odszyfrowaniu.</string>
     <string name="uif_signature">Podpis</string>
     <string name="uif_decryption">Odszyfrowanie</string>
@@ -109,4 +110,8 @@
     <string name="uif_applied">Przełączniki zmienione.</string>
     <string name="uif_permanent">Włączony na stałe: wyłączyć go może tylko zresetowanie aplikacji OpenPGP.</string>
     <string name="uif_none">Ta karta nie ma tych przełączników.</string>
+    <string name="uif_off">Wył.</string>
+    <string name="uif_on">Wł.</string>
+    <string name="uif_forever">Na stałe</string>
+    <string name="uif_forever_confirm">Ustawienia „Na stałe” nie można cofnąć: karta będzie wymagać dotknięcia aż do zresetowania aplikacji OpenPGP, które usuwa jej klucze.\n\nKontynuować?</string>
 </resources>

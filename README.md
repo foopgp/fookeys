@@ -16,8 +16,8 @@ Three pages side by side, a ring walked left and right, listed in the menu:
 - **Nitrokey 3**: the key plugged in, its state, and its update.
 - **OpenPGP Card Application**: the Admin PIN, verified or changed (the new one
   is eight digits); the User Interaction Flags (DO D6, D7 and D8 of the OpenPGP
-  card specification 3.4), read and changed. A card that wants its PINs derived
-  (KDF, DO F9) is read only.
+  card specification 3.4), read and set to off, on or
+  permanent. A card that wants its PINs derived (KDF, DO F9) is read only.
 - **Configuration**.
 
 Under the last:

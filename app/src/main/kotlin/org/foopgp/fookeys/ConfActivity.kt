@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.MenuItem
-import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 
@@ -55,23 +54,11 @@ class ConfActivity : Activity() {
         }
 
         column.addView(Look.heading(this, getString(R.string.conf_theme)))
-        // Three states in a row, the one in force on the orange of what is pressed.
+        val labels = mapOf(Conf.Theme.DARK to R.string.theme_dark, Conf.Theme.SYSTEM to R.string.theme_system, Conf.Theme.LIGHT to R.string.theme_light)
         column.addView(
-            LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                val labels = mapOf(Conf.Theme.DARK to R.string.theme_dark, Conf.Theme.SYSTEM to R.string.theme_system, Conf.Theme.LIGHT to R.string.theme_light)
-                val now = Conf.theme(context)
-                for ((theme, label) in labels) {
-                    addView(
-                        Look.button(context, getString(label)) {
-                            Conf.theme(context, theme)
-                            recreate()
-                        }.apply {
-                            if (theme == now) { background = Look.buttonFace(context, Look.ORANGE) ; setTextColor(Look.INDIGO) }
-                        },
-                        LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Look.dp(context, 6) },
-                    )
-                }
+            Look.choice(this, labels.mapValues { getString(it.value) }, Conf.theme(this)) {
+                Conf.theme(this, it)
+                recreate()
             },
         )
     }

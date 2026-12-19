@@ -1,17 +1,16 @@
 package org.foopgp.fookeys
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.hardware.usb.UsbDevice
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.Switch
 
 /**
  * The OpenPGP application of the key plugged in, whoever made the key: its
@@ -35,8 +34,8 @@ class CardActivity : Activity() {
     private enum class Section { ADMIN, FLAGS }
     private var said: Said? = null
 
-    /** The switches as the person set them, until they are applied. */
-    private val wanted = mutableMapOf<OpenPgpCard.Flag, Boolean>()
+    /** The flags as the person set them, until they are applied. */
+    private val wanted = mutableMapOf<OpenPgpCard.Flag, OpenPgpCard.Touch>()
 
     /** The card is being spoken to. */
     private var busy = false
@@ -146,7 +145,7 @@ class CardActivity : Activity() {
 
     private fun drawFlags(device: UsbDevice?, known: OpenPgpCard.State?) {
         column.addView(Look.heading(this, getString(R.string.uif_heading)))
-        for (words in listOf(R.string.uif_what, R.string.uif_why, R.string.uif_limits)) column.addView(note(words))
+        for (words in listOf(R.string.uif_what, R.string.uif_why, R.string.uif_nfc, R.string.uif_limits)) column.addView(note(words))
         if (device == null || known == null) return
         if (known.flags.isEmpty()) {
             column.addView(Look.words(this, getString(R.string.uif_none), size = 15f))
@@ -154,16 +153,7 @@ class CardActivity : Activity() {
         }
         // A blocked or derived Admin PIN leaves the flags to be read, not changed.
         val open = known.adminAttempts > 0 && !known.derived && !busy
-        val apply = press(R.string.uif_apply) {
-            PinDialog.current(this, getString(R.string.uif_heading), listOf(getString(R.string.uif_ask), warning(known)).filter { it.isNotEmpty() }.joinToString("\n\n")) { pin ->
-                val asked = wanted.toMap()
-                work(device, Section.FLAGS, R.string.uif_applied) { it.setFlags(pin, asked) }
-            }
-        }
-        fun refresh() {
-            apply.isEnabled = open && wanted.any { (flag, on) -> known.flags[flag]?.on != on }
-            apply.alpha = if (apply.isEnabled) 1f else 0.45f
-        }
+        val changes = wanted.filter { (flag, touch) -> known.flags[flag]?.touch != touch }
         for ((flag, uif) in known.flags) {
             val label = getString(
                 when (flag) {
@@ -172,27 +162,45 @@ class CardActivity : Activity() {
                     OpenPgpCard.Flag.AUTHENTICATION -> R.string.uif_authentication
                 },
             )
+            column.addView(Look.words(this, label, size = 17f).apply { setPadding(0, Look.dp(context, 8), 0, 0) })
+            val fixed = uif.touch == OpenPgpCard.Touch.PERMANENT
             column.addView(
-                LinearLayout(this).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    gravity = Gravity.CENTER_VERTICAL
-                    minimumHeight = Look.dp(context, 48)
-                    addView(Look.words(context, label, size = 17f), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-                    @android.annotation.SuppressLint("UseSwitchCompatOrMaterialCode")
-                    val switch = Switch(context).apply {
-                        contentDescription = label
-                        isChecked = wanted[flag] ?: uif.on
-                        isEnabled = open && !uif.permanent
-                        setOnCheckedChangeListener { _, on -> wanted[flag] = on ; refresh() }
-                    }
-                    addView(switch)
+                Look.choice(this, OpenPgpCard.Touch.entries.associateWith { getString(touchName(it)) }, wanted[flag] ?: uif.touch, open && !fixed) {
+                    wanted[flag] = it
+                    said = null
+                    draw()
                 },
             )
-            if (uif.permanent) column.addView(note(R.string.uif_permanent))
+            if (fixed) column.addView(note(R.string.uif_permanent))
         }
-        refresh()
-        column.addView(apply)
+        column.addView(
+            press(R.string.uif_apply) { confirm(device, known, changes) }.apply {
+                isEnabled = open && changes.isNotEmpty()
+                alpha = if (isEnabled) 1f else 0.45f
+            },
+        )
         drawSaid(Section.FLAGS)
+    }
+
+    private fun touchName(touch: OpenPgpCard.Touch) = when (touch) {
+        OpenPgpCard.Touch.OFF -> R.string.uif_off
+        OpenPgpCard.Touch.ON -> R.string.uif_on
+        OpenPgpCard.Touch.PERMANENT -> R.string.uif_forever
+    }
+
+    /** What cannot be taken back is asked for by itself, before the PIN. */
+    private fun confirm(device: UsbDevice, known: OpenPgpCard.State, changes: Map<OpenPgpCard.Flag, OpenPgpCard.Touch>) {
+        val go = {
+            PinDialog.current(this, getString(R.string.uif_heading), listOf(getString(R.string.uif_ask), warning(known)).filter { it.isNotEmpty() }.joinToString("\n\n")) { pin ->
+                work(device, Section.FLAGS, R.string.uif_applied) { it.setFlags(pin, changes) }
+            }
+        }
+        if (OpenPgpCard.Touch.PERMANENT !in changes.values) return go()
+        AlertDialog.Builder(this)
+            .setMessage(R.string.uif_forever_confirm)
+            .setPositiveButton(R.string.go) { _, _ -> go() }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun drawSaid(section: Section) {

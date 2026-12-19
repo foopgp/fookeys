@@ -32,7 +32,6 @@ object Swipes {
     class Watcher internal constructor(private val activity: Activity) {
         private var fired = false
         private var fromTop = false
-        private var onSwitch = false
         private val density = activity.resources.displayMetrics.density
 
         private val detector = GestureDetector(
@@ -41,7 +40,6 @@ object Swipes {
                 override fun onDown(e: MotionEvent): Boolean {
                     // Where it started decides: a flick up a long page arrives at its top, and must not throw one out.
                     fromTop = e.rawY < contentTop() || nothingAbove(activity)
-                    onSwitch = onSwitch(activity.window.decorView, e.rawX.toInt(), e.rawY.toInt())
                     return true
                 }
 
@@ -59,7 +57,7 @@ object Swipes {
                         fired = down(activity)
                         return fired
                     }
-                    if (!onSwitch && Math.abs(dx) > travel && Math.abs(dx) > 2 * Math.abs(dy) && Math.abs(vx) > speed) {
+                    if (Math.abs(dx) > travel && Math.abs(dx) > 2 * Math.abs(dy) && Math.abs(vx) > speed) {
                         fired = Menus.step(activity, if (dx < 0) 1 else -1)
                         return fired
                     }
@@ -146,14 +144,6 @@ object Swipes {
     fun nothingAbove(activity: Activity): Boolean = !scrolls(activity.window.decorView, -1)
 
     private fun nothingBelow(activity: Activity): Boolean = !scrolls(activity.window.decorView, 1)
-
-    /** Whether the finger came down on a switch, whose sideways drag is its own. */
-    private fun onSwitch(view: View, x: Int, y: Int): Boolean = when {
-        view.visibility != View.VISIBLE -> false
-        view is android.widget.Switch -> android.graphics.Rect().let { view.getGlobalVisibleRect(it) && it.contains(x, y) }
-        view is ViewGroup -> (0 until view.childCount).any { onSwitch(view.getChildAt(it), x, y) }
-        else -> false
-    }
 
     private fun scrolls(view: View, way: Int): Boolean = when {
         (view is android.widget.ScrollView || view is android.widget.AbsListView) && view.canScrollVertically(way) -> true

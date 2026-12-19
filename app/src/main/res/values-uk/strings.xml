@@ -100,6 +100,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">Коли перемикач увімкнено, карта чекає на дотик до ключа безпеки під час кожного використання відповідного ключа.</string>
     <string name="uif_why">Вони не дають шкідливій програмі використовувати карту без відома власника після введення PIN.</string>
+    <string name="uif_nfc">Через NFC вони не діють: піднести карту — це вже дія користувача.</string>
     <string name="uif_limits">Їхні обмеження: вони не запобігають спотворенням з боку шкідливої програми з високими правами в системі, наприклад до підпису або після розшифрування.</string>
     <string name="uif_signature">Підпис</string>
     <string name="uif_decryption">Розшифрування</string>
@@ -109,4 +110,8 @@
     <string name="uif_applied">Перемикачі змінено.</string>
     <string name="uif_permanent">Увімкнено назавжди: вимкнути його може лише скидання застосунку OpenPGP.</string>
     <string name="uif_none">Ця карта не має таких перемикачів.</string>
+    <string name="uif_off">Вимк.</string>
+    <string name="uif_on">Увімк.</string>
+    <string name="uif_forever">Назавжди</string>
+    <string name="uif_forever_confirm">«Назавжди» не можна скасувати: карта вимагатиме дотику до скидання застосунку OpenPGP, яке стирає її ключі.\n\nПродовжити?</string>
 </resources>

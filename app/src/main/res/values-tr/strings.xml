@@ -100,6 +100,7 @@
     <string name="uif_heading">User Interaction Flags (UIF)</string>
     <string name="uif_what">Bir düğme açıkken kart, ilgili anahtarı her kullandığında güvenlik anahtarına dokunulmasını bekler.</string>
     <string name="uif_why">PIN girildikten sonra kötü amaçlı bir yazılımın kartı sahibinin haberi olmadan kullanmasını önlerler.</string>
+    <string name="uif_nfc">NFC ile geçerli değildirler: kartı yaklaştırmak zaten bir kullanıcı etkileşimidir.</string>
     <string name="uif_limits">Sınırları: sistemdeki yüksek ayrıcalıklı kötü amaçlı bir yazılımın, örneğin imzadan önce veya şifre çözmeden sonra yapacağı değişiklikleri önlemezler.</string>
     <string name="uif_signature">İmza</string>
     <string name="uif_decryption">Şifre çözme</string>
@@ -109,4 +110,8 @@
     <string name="uif_applied">Düğmeler değiştirildi.</string>
     <string name="uif_permanent">Kalıcı olarak açık: yalnızca OpenPGP uygulamasının sıfırlanması kapatabilir.</string>
     <string name="uif_none">Bu kartta bu düğmeler yok.</string>
+    <string name="uif_off">Kapalı</string>
+    <string name="uif_on">Açık</string>
+    <string name="uif_forever">Kalıcı</string>
+    <string name="uif_forever_confirm">“Kalıcı” geri alınamaz: kart, OpenPGP uygulaması sıfırlanana kadar dokunma ister; sıfırlama ise anahtarlarını siler.\n\nDevam edilsin mi?</string>
 </resources>

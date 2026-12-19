@@ -59,9 +59,9 @@ class OpenPgpCardTest {
             assertEquals("12345678", state.serial)
             assertEquals(3, state.adminAttempts)
             assertFalse(state.derived)
-            assertFalse(state.flags.getValue(OpenPgpCard.Flag.SIGNATURE).on)
-            assertTrue(state.flags.getValue(OpenPgpCard.Flag.DECRYPTION).permanent)
-            assertTrue(state.flags.getValue(OpenPgpCard.Flag.AUTHENTICATION).on)
+            assertEquals(OpenPgpCard.Touch.OFF, state.flags.getValue(OpenPgpCard.Flag.SIGNATURE).touch)
+            assertEquals(OpenPgpCard.Touch.PERMANENT, state.flags.getValue(OpenPgpCard.Flag.DECRYPTION).touch)
+            assertEquals(OpenPgpCard.Touch.ON, state.flags.getValue(OpenPgpCard.Flag.AUTHENTICATION).touch)
         }
     }
 
@@ -105,7 +105,7 @@ class OpenPgpCardTest {
 
     @Test fun writesOnlyTheFlagsThatChange() {
         val held = Card()
-        OpenPgpCard(held).setFlags("12345678", OpenPgpCard.Flag.entries.associateWith { it == OpenPgpCard.Flag.SIGNATURE })
+        OpenPgpCard(held).setFlags("12345678", OpenPgpCard.Flag.entries.associateWith { if (it == OpenPgpCard.Flag.SIGNATURE) OpenPgpCard.Touch.ON else OpenPgpCard.Touch.OFF })
         assertEquals(listOf("00DA00D6020120", "00DA00D8020020"), held.sent.filter { it.startsWith("00DA") })
         assertEquals(mapOf(0xD6 to "0120", 0xD7 to "0220", 0xD8 to "0020"), held.uif)
         assertFalse(held.proved)
@@ -113,7 +113,22 @@ class OpenPgpCardTest {
 
     @Test fun aWrongPinWritesNoFlag() {
         val held = Card()
-        assertThrows(OpenPgpCard.WrongPin::class.java) { OpenPgpCard(held).setFlags("87654321", mapOf(OpenPgpCard.Flag.SIGNATURE to true)) }
+        assertThrows(OpenPgpCard.WrongPin::class.java) { OpenPgpCard(held).setFlags("87654321", mapOf(OpenPgpCard.Flag.SIGNATURE to OpenPgpCard.Touch.ON)) }
         assertTrue(held.sent.none { it.startsWith("00DA") })
+    }
+
+    @Test fun aFlagSetForGoodStays() {
+        val held = Card()
+        val card = OpenPgpCard(held)
+        card.setFlags("12345678", mapOf(OpenPgpCard.Flag.SIGNATURE to OpenPgpCard.Touch.PERMANENT))
+        assertEquals("0220", held.uif[0xD6])
+        card.setFlags("12345678", mapOf(OpenPgpCard.Flag.SIGNATURE to OpenPgpCard.Touch.OFF))
+        assertEquals("0220", held.uif[0xD6])
+    }
+
+    /** A YubiKey's 03 and 04: on and permanent, the touch good for a while. */
+    @Test fun cachedTouchesAreReadAsTheirOwn() {
+        assertEquals(OpenPgpCard.Touch.ON, OpenPgpCard.Uif(3, 0x20).touch)
+        assertEquals(OpenPgpCard.Touch.PERMANENT, OpenPgpCard.Uif(4, 0x20).touch)
     }
 }
