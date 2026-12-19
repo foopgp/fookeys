@@ -20,11 +20,13 @@
             </intent-filter>
         </activity>
 
-        <!-- Opened by a key plugged in in its bootloader, too. -->
+        <!-- Opened by a key plugged in in its bootloader, too. singleTop: during an
+             update the page is the one on top, and stays the same one. Not
+             singleTask, which would close the pages above it, the home page among them. -->
         <activity
             android:name=".NitrokeyActivity"
             android:exported="true"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:parentActivityName=".HomeActivity">
             <intent-filter>
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
