@@ -4,8 +4,8 @@ plugins {
     id("com.android.application")
 }
 
-val appVersionCode = 1
-val appVersionName = "0.1.0"
+val appVersionCode = 2
+val appVersionName = "0.2.0"
 
 // A build made only to be tried: -Ptry=d1 gives 0.1.0d1.
 val trial: String = (findProperty("try") as String?)?.let { it } ?: ""

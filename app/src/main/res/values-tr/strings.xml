@@ -120,4 +120,5 @@
     <string name="home_card">Bir OpenPGP kartının Admin PIN\'ini doğrulamak veya değiştirmek ve ne zaman dokunma isteyeceğini seçmek (UIF).</string>
     <string name="home_nitrokey">Bir Nitrokey 3\'ü en son kararlı aygıt yazılımına getirmek veya bootloader\'ında kalmış olanı onarmak.</string>
     <string name="home_conf">Dili ve temayı seçmek.</string>
+    <string name="menu">Menü</string>
 </resources>

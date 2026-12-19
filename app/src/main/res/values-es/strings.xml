@@ -120,4 +120,5 @@
     <string name="home_card">Verificar o cambiar el PIN Admin de una tarjeta OpenPGP, y elegir cuándo pide un toque (UIF).</string>
     <string name="home_nitrokey">Llevar una Nitrokey 3 al último firmware estable, o reparar una que se quedó en su bootloader.</string>
     <string name="home_conf">Elegir el idioma y el tema.</string>
+    <string name="menu">Menú</string>
 </resources>

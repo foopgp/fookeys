@@ -120,4 +120,5 @@
     <string name="home_card">Sprawdzenie lub zmiana PIN-u Admin karty OpenPGP i wybór, kiedy wymaga ona dotknięcia (UIF).</string>
     <string name="home_nitrokey">Aktualizacja Nitrokey 3 do najnowszego stabilnego firmware\'u lub naprawa klucza, który pozostał w bootloaderze.</string>
     <string name="home_conf">Wybór języka i motywu.</string>
+    <string name="menu">Menu</string>
 </resources>

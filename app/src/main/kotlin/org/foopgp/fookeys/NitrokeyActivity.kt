@@ -8,8 +8,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.Menu
-import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.LinearLayout
@@ -53,8 +51,6 @@ class NitrokeyActivity : Activity() {
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean = swipes.feed(event) || super.dispatchTouchEvent(event)
-    override fun onCreateOptionsMenu(menu: Menu): Boolean { Menus.build(this, menu) ; return true }
-    override fun onOptionsItemSelected(item: MenuItem): Boolean = Menus.select(this, item) || super.onOptionsItemSelected(item)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Look.dress(this)

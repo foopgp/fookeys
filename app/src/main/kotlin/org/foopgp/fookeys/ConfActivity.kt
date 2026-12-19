@@ -6,7 +6,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.view.MenuItem
 import android.widget.LinearLayout
 import android.widget.ScrollView
 
@@ -62,8 +61,4 @@ class ConfActivity : Activity() {
             },
         )
     }
-
-    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean { Menus.build(this, menu) ; return true }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean = Menus.select(this, item) || super.onOptionsItemSelected(item)
 }

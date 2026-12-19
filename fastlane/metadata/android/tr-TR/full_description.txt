@@ -4,6 +4,7 @@ fookeys, güvenlik anahtarlarıyla ilgilenen teknisyenler içindir. İlk görevi
 • Nitrokey 3 NFC (A veya C): uygulamayla birlikte gelen ve her yazmadan önce denetlenen, Nitrokey'in en son kararlı sürümü 2.0.0 donanım yazılımına güncelleme. Anahtara bir dokunuş onaylar.
 • Önyükleyicisinde kalmış bir anahtar fookeys'i kendiliğinden açar ve onarılabilir.
 • Nitrokey 3A mini: şimdilik yalnızca okuma; güncellemesi gerçek bir anahtarda denendikten sonra gelecek.
+• OpenPGP kartı (Nitrokey 3, YubiKey veya başka biri): Admin PIN'ini doğrulamak veya değiştirmek ve bir anahtar her kullanıldığında dokunma bekleyip beklemeyeceğini seçmek (UIF).
 
 Ağ izni yok, hesap yok, reklam yok: donanım yazılımı, Nitrokey'in yayımladığı haliyle uygulamayla birlikte gelir.
 

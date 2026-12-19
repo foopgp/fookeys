@@ -3,10 +3,9 @@ package org.foopgp.fookeys
 import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Intent
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
-import android.view.Menu
-import android.view.MenuItem
+import android.view.Gravity
+import android.view.View
+import android.widget.PopupMenu
 
 /**
  * The four pages, in the menu ⋮ of every page, as foodjis has its own: in
@@ -33,23 +32,17 @@ object Menus {
 
     fun title(activity: Activity): String = label(activity, activity.javaClass)
 
-    fun build(activity: Activity, menu: Menu) {
+    /** The menu ⋮, hung under [from]. */
+    fun show(activity: Activity, from: View) {
+        val popup = PopupMenu(activity, from, Gravity.END)
         PAGES.forEachIndexed { at, page ->
-            val here = page.target == activity.javaClass
-            val words = SpannableString("${page.mark}  ${activity.getString(page.label)}")
-            if (!here) words.setSpan(ForegroundColorSpan(Look.ORANGE), 0, page.mark.length, 0)
-            menu.add(0, FIRST + at, at, words).apply {
-                setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
-                isEnabled = !here
-            }
+            popup.menu.add(0, at, at, "${page.mark}  ${activity.getString(page.label)}").isEnabled = page.target != activity.javaClass
         }
-    }
-
-    /** True when the item was one of ours. */
-    fun select(activity: Activity, item: MenuItem): Boolean {
-        val page = PAGES.getOrNull(item.itemId - FIRST) ?: return false
-        open(activity, page.target)
-        return true
+        popup.setOnMenuItemClickListener {
+            open(activity, PAGES[it.itemId].target)
+            true
+        }
+        popup.show()
     }
 
     /** One of the four, from the menu or from a button: it slides the way the row lies. */
@@ -78,6 +71,4 @@ object Menus {
         )
         return true
     }
-
-    private const val FIRST = 0x7011
 }

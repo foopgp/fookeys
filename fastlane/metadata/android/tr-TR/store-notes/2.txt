@@ -1,0 +1,4 @@
+• Bir ana sayfa; sayfalar arasında sola veya sağa kaydırarak ve menüden geçilir.
+• Yeni “OpenPGP Card Application” sayfası: bir Nitrokey 3'ün, bir YubiKey'in veya başka bir OpenPGP kartının Admin PIN'ini USB üzerinden doğrulamak veya değiştirmek.
+• Aynı sayfada UIF: kartın her imzada, şifre çözmede veya kimlik doğrulamada dokunma bekleyip beklemeyeceğini seçmek.
+• Süren bir güncellemeden artık yanlışlıkla çıkılamaz.

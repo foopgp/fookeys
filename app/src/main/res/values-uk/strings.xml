@@ -120,4 +120,5 @@
     <string name="home_card">Перевірити або змінити PIN Admin карти OpenPGP і вибрати, коли вона вимагає дотику (UIF).</string>
     <string name="home_nitrokey">Оновити Nitrokey 3 до останньої стабільної прошивки або відновити ключ, що залишився в завантажувачі.</string>
     <string name="home_conf">Вибрати мову й тему.</string>
+    <string name="menu">Меню</string>
 </resources>

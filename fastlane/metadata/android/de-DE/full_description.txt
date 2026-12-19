@@ -4,6 +4,7 @@ fookeys richtet sich an Techniker, die Sicherheitsschlüssel betreuen. Seine ers
 • Nitrokey 3 NFC (A oder C): Aktualisierung auf die Firmware 2.0.0, die neueste stabile Version von Nitrokey, in der Anwendung mitgeliefert und vor jedem Schreiben geprüft. Eine Berührung des Schlüssels bestätigt.
 • Ein Schlüssel, der in seinem Bootloader geblieben ist, öffnet fookeys von selbst und kann repariert werden.
 • Nitrokey 3A mini: vorerst nur Auslesen; seine Aktualisierung folgt, sobald sie an einem echten Schlüssel erprobt ist.
+• OpenPGP-Karte (Nitrokey 3, YubiKey oder eine andere): ihre Admin-PIN prüfen oder ändern und wählen, ob sie bei jeder Verwendung eines Schlüssels auf eine Berührung wartet (UIF).
 
 Keine Netzwerkberechtigung, kein Konto, keine Werbung: Die Firmware reist mit der Anwendung, so wie Nitrokey sie veröffentlicht hat.
 

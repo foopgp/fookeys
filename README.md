@@ -44,7 +44,7 @@ A JDK 17 or newer and the Android SDK (platform 36).
 ./gradlew :app:bundleRelease       # for Google Play, with keystore.properties
 ```
 
-A trial build takes a suffix: `-Ptry=d1` gives `0.1.0d1`.
+A trial build takes a suffix: `-Ptry=d1` gives `0.2.0d1`.
 
 ## Licence
 

@@ -2,8 +2,6 @@ package org.foopgp.fookeys
 
 import android.app.Activity
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.view.MotionEvent
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -15,8 +13,6 @@ class HomeActivity : Activity() {
     private val swipes by lazy { Swipes.watch(this) }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean = swipes.feed(event) || super.dispatchTouchEvent(event)
-    override fun onCreateOptionsMenu(menu: Menu): Boolean { Menus.build(this, menu) ; return true }
-    override fun onOptionsItemSelected(item: MenuItem): Boolean = Menus.select(this, item) || super.onOptionsItemSelected(item)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Look.dress(this)

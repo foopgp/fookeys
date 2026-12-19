@@ -1,0 +1,4 @@
+• Una página de inicio; las páginas se suceden deslizando a izquierda o derecha, y desde el menú.
+• Nueva página «OpenPGP Card Application»: verificar o cambiar el PIN Admin de una Nitrokey 3, una YubiKey u otra tarjeta OpenPGP, por USB.
+• En la misma página, los UIF: elegir si la tarjeta espera un toque en cada firma, descifrado o autenticación.
+• Ya no se puede salir por error de una actualización en curso.

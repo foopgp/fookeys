@@ -96,9 +96,10 @@ object Look {
         InsetDrawable(GradientDrawable().apply { setColor(colour) ; cornerRadius = dp(context, 10).toFloat() }, dp(context, 2), dp(context, 3), dp(context, 2), dp(context, 3))
 
     /**
-     * The bar of a page: its title in orange, between two chevrons on the
-     * four pages of the row, which do what the finger does. The title
-     * pressed opens the menu ⋮.
+     * The bar of a page: its title in orange and the menu ⋮, between two
+     * chevrons on the four pages of the row, which do what the finger does.
+     * The menu is the bar's own and not the system's, which would always put
+     * it last, beyond the chevron. The title pressed opens it too.
      */
     fun bar(activity: Activity, title: CharSequence, back: Boolean) {
         activity.title = title
@@ -115,6 +116,13 @@ object Look {
             setOnClickListener { Menus.step(activity, by) }
         }
         val row = activity.javaClass in Menus.ROW
+        val dots = words(activity, "⋮", size = 24f).apply {
+            setTextColor(Color.WHITE)
+            setTypeface(typeface, Typeface.BOLD)
+            gravity = Gravity.CENTER
+            contentDescription = activity.getString(R.string.menu)
+            setOnClickListener { Menus.show(activity, this) }
+        }
         bar.customView = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
             if (row) addView(chevron("‹", R.string.page_before, -1), LinearLayout.LayoutParams(dp(activity, 28), full))
@@ -130,8 +138,9 @@ object Look {
                 },
                 LinearLayout.LayoutParams(0, full, 1f),
             )
-            if (row) addView(chevron("›", R.string.page_after, 1), LinearLayout.LayoutParams(dp(activity, 28), full))
-            setOnClickListener { activity.openOptionsMenu() }
+            addView(dots, LinearLayout.LayoutParams(dp(activity, 40), full))
+            if (row) addView(chevron("›", R.string.page_after, 1), LinearLayout.LayoutParams(dp(activity, 40), full))
+            setOnClickListener { Menus.show(activity, dots) }
         }
         bar.customView.layoutParams = android.app.ActionBar.LayoutParams(full, full)
         (bar.customView.parent as? android.widget.Toolbar)?.setContentInsetsRelative(dp(activity, 6), 0)

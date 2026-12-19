@@ -99,13 +99,11 @@ class AboutActivity : Activity() {
         layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
     }
 
-    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean { Menus.build(this, menu) ; return true }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             Swipes.leave(this)
             return true
         }
-        return Menus.select(this, item) || super.onOptionsItemSelected(item)
+        return super.onOptionsItemSelected(item)
     }
 }
