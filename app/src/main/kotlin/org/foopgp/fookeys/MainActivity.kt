@@ -2,17 +2,15 @@ package org.foopgp.fookeys
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.PendingIntent
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.hardware.usb.UsbDevice
-import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Menu
+import android.view.MenuItem
+import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -24,7 +22,9 @@ class MainActivity : Activity() {
     private lateinit var column: LinearLayout
     private var darkWhenBuilt = false
     private val main = Handler(Looper.getMainLooper())
-    private val usb by lazy { getSystemService(UsbManager::class.java) }
+    private val access by lazy { UsbAccess(this, ::draw, ::answered) }
+    private val usb get() = access.usb
+    private val swipes by lazy { Swipes.watch(this) }
 
     /** What reading a key gave, by its USB name: kept while it stays plugged in. */
     private sealed class Read {
@@ -38,52 +38,37 @@ class MainActivity : Activity() {
     private val firmware: Result<Firmware> by lazy { runCatching { assets.open(Firmware.ASSET).use(Firmware::read) } }
 
     /** The update under way, and the last thing it said; or how the last one ended. */
-    private var updating = false
+    var updating = false
+        private set
     private var progress: CharSequence? = null
     private var done = 0
     private var whole = 0
     private var outcome: CharSequence? = null
 
-    /** A key plugged in or out: the page again. */
-    private val plugging = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = draw()
+    /** Android's answer to the access asked for: the key read at once when granted. */
+    private fun answered(device: UsbDevice, granted: Boolean) {
+        if (granted) return readKey(device)
+        read[device.deviceName] = Read.Failed(getString(R.string.access_refused))
+        draw()
     }
 
-    /** Android's answer to the access asked for: the key read at once when granted. */
-    private val granted = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            val device = intent.getParcelableExtra<UsbDevice>(UsbManager.EXTRA_DEVICE) ?: return
-            if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) readKey(device)
-            else { read[device.deviceName] = Read.Failed(getString(R.string.access_refused)) ; draw() }
-        }
-    }
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean = swipes.feed(event) || super.dispatchTouchEvent(event)
+    override fun onCreateOptionsMenu(menu: Menu): Boolean { Menus.build(this, menu) ; return true }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = Menus.select(this, item) || super.onOptionsItemSelected(item)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Look.dress(this)
         darkWhenBuilt = Look.dark
         super.onCreate(savedInstanceState)
-        Look.bar(this, getString(R.string.page_nitrokey), back = false, glyph = "⚙️", said = getString(R.string.page_conf)) {
-            if (!updating) startActivity(Intent(this, ConfActivity::class.java))
-        }
+        Look.bar(this, Menus.title(this), back = false)
         column = Look.column(this)
         setContentView(ScrollView(this).apply { addView(column) })
         Edges.fit(this)
-        val usbFilter = IntentFilter(UsbManager.ACTION_USB_DEVICE_DETACHED).apply { addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED) }
-        val asked = IntentFilter(ASKED)
-        listen(plugging, usbFilter)
-        listen(granted, asked)
-    }
-
-    /** Before Android 13 a receiver cannot be closed to other apps: no flag to say so. */
-    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
-    private fun listen(receiver: BroadcastReceiver, filter: IntentFilter) {
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
-        else registerReceiver(receiver, filter)
+        access.listen()
     }
 
     override fun onDestroy() {
-        unregisterReceiver(plugging)
-        unregisterReceiver(granted)
+        access.stop()
         super.onDestroy()
     }
 
@@ -166,12 +151,12 @@ class MainActivity : Activity() {
             is Plugged.Key -> when (val known = read[one.device.deviceName]) {
                 null -> {
                     column.addView(Look.words(this, getString(R.string.plugged_key_note), size = 14f, muted = true))
-                    column.addView(Look.button(this, getString(R.string.read_key)) { ask(one.device) })
+                    column.addView(Look.button(this, getString(R.string.read_key)) { access.ask(one.device) })
                 }
                 is Read.Reading -> column.addView(Look.words(this, getString(R.string.reading)))
                 is Read.Failed -> {
                     column.addView(Look.words(this, known.why))
-                    column.addView(Look.button(this, getString(R.string.read_key)) { ask(one.device) })
+                    column.addView(Look.button(this, getString(R.string.read_key)) { access.ask(one.device) })
                 }
                 is Read.Known -> drawKnown(one, known, carried)
             }
@@ -300,13 +285,6 @@ class MainActivity : Activity() {
         ).start(from, chip, current)
     }
 
-    /** Access to the key, asked of Android when not yet given: its answer comes to [granted]. */
-    private fun ask(device: UsbDevice) {
-        if (usb.hasPermission(device)) return readKey(device)
-        val flags = if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
-        usb.requestPermission(device, PendingIntent.getBroadcast(this, 0, Intent(ASKED).setPackage(packageName), flags))
-    }
-
     /** The firmware's version and the key's chip, read away from the page. */
     private fun readKey(device: UsbDevice) {
         read[device.deviceName] = Read.Reading
@@ -320,9 +298,5 @@ class MainActivity : Activity() {
             }
             main.post { read[device.deviceName] = got ; draw() }
         }.start()
-    }
-
-    companion object {
-        private const val ASKED = "org.foopgp.fookeys.USB_ASKED"
     }
 }

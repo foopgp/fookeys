@@ -16,7 +16,7 @@ class ConfActivity : Activity() {
 
     private lateinit var column: LinearLayout
 
-    /** Left by the top; the foot pushed up goes to the page under. */
+    /** Left by the top or sideways; the foot pushed up goes to the page under. */
     private val swipes by lazy { Swipes.watch(this) }
 
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean = swipes.feed(event) || super.dispatchTouchEvent(event)
@@ -24,7 +24,7 @@ class ConfActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         Look.dress(this)
         super.onCreate(savedInstanceState)
-        Look.bar(this, getString(R.string.page_conf), back = true)
+        Look.bar(this, Menus.title(this), back = false)
         column = Look.column(this)
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull().orEmpty()
         setContentView(Swipes.under(this, ScrollView(this).apply { addView(column) }, "${getString(R.string.app_name)} — $version"))
@@ -76,11 +76,7 @@ class ConfActivity : Activity() {
         )
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) {
-            Swipes.leave(this)
-            return true
-        }
-        return super.onOptionsItemSelected(item)
-    }
+    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean { Menus.build(this, menu) ; return true }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = Menus.select(this, item) || super.onOptionsItemSelected(item)
 }

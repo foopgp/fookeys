@@ -40,12 +40,14 @@ class NewsActivity : Activity() {
         }
     }
 
+    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean { Menus.build(this, menu) ; return true }
+
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             Swipes.leave(this)
             return true
         }
-        return super.onOptionsItemSelected(item)
+        return Menus.select(this, item) || super.onOptionsItemSelected(item)
     }
 
     private fun notes(): List<Pair<String, String>> = runCatching {

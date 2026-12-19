@@ -8,16 +8,28 @@ First: bring a **Nitrokey 3** (every variant: NFC A or C, A mini) to the
 latest stable firmware, or repair one left in its bootloader. The firmwares
 travel inside the application; it has no network permission.
 
-The pages:
+Then: change the Admin PIN of an **OpenPGP card** (a Nitrokey 3, a YubiKey or
+another), and the flags that make it wait for a touch.
+
+Three pages side by side, a ring walked left and right, listed in the menu:
 
 - **Nitrokey 3**: the key plugged in, its state, and its update.
+- **OpenPGP Card Application**: the Admin PIN, verified or changed (the new one
+  is eight digits); the User Interaction Flags (DO D6, D7 and D8 of the OpenPGP
+  card specification 3.4), read and changed. A card that wants its PINs derived
+  (KDF, DO F9) is read only.
+- **Configuration**.
+
+Under the last:
+
 - **Configuration**, **About**, **What's new**: one under the other, a ring
   walked downwards, as in foodjis and foomms -- the language and the theme;
   the authors, the licences, the firmware's notice; each version's notes
   (`app/src/main/assets/changelogs/<language>/<code>-<version>-<date>.txt`).
 
 fookeys talks to the key itself, over USB: an update cannot go over NFC, and
-the key's bootloaders are not smart cards, which is all foodjis speaks to.
+the key's bootloaders are not smart cards, which is all foodjis speaks to. The
+OpenPGP card is spoken to over USB as well (CCID), never over NFC.
 Plugging in a key in its normal mode does not open fookeys -- foodjis
 answers to that --, only a key in one of its bootloaders does.
 

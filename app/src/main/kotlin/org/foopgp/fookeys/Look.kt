@@ -78,36 +78,44 @@ object Look {
         InsetDrawable(GradientDrawable().apply { setColor(colour) ; cornerRadius = dp(context, 10).toFloat() }, dp(context, 2), dp(context, 3), dp(context, 2), dp(context, 3))
 
     /**
-     * The bar of a page: its title in orange, and on its right what it
-     * leads to -- a glyph, pressed. No page has a menu.
+     * The bar of a page: its title in orange, between two chevrons on the
+     * three pages of the row, which do what the finger does. The title
+     * pressed opens the menu ⋮.
      */
-    fun bar(activity: Activity, title: CharSequence, back: Boolean, glyph: String? = null, said: CharSequence? = null, then: (() -> Unit)? = null) {
+    fun bar(activity: Activity, title: CharSequence, back: Boolean) {
         activity.title = title
         val bar = activity.actionBar ?: return
         bar.setDisplayShowTitleEnabled(false)
         bar.setDisplayShowCustomEnabled(true)
         bar.setDisplayHomeAsUpEnabled(back)
+        val full = LinearLayout.LayoutParams.MATCH_PARENT
+        fun chevron(mark: String, said: Int, by: Int) = words(activity, mark, size = 24f).apply {
+            setTextColor(Color.WHITE)
+            alpha = 0.75f
+            gravity = Gravity.CENTER
+            contentDescription = activity.getString(said)
+            setOnClickListener { Menus.step(activity, by) }
+        }
+        val row = activity.javaClass in Menus.ROW
         bar.customView = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            if (row) addView(chevron("‹", R.string.page_before, -1), LinearLayout.LayoutParams(dp(activity, 28), full))
             addView(
-                words(activity, title, size = 19f).apply { setTextColor(ORANGE) ; setTypeface(typeface, Typeface.BOLD) ; maxLines = 1 },
-                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
+                words(activity, title, size = 19f).apply {
+                    setTextColor(ORANGE)
+                    setTypeface(typeface, Typeface.BOLD)
+                    gravity = Gravity.CENTER_VERTICAL
+                    maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END
+                    // The longest title, on a narrow phone, shrinks rather than loses its end.
+                    if (android.os.Build.VERSION.SDK_INT >= 26) setAutoSizeTextTypeUniformWithConfiguration(13, 19, 1, TypedValue.COMPLEX_UNIT_SP)
+                },
+                LinearLayout.LayoutParams(0, full, 1f),
             )
-            if (glyph != null && then != null) {
-                addView(
-                    words(activity, glyph, size = 22f).apply {
-                        gravity = Gravity.CENTER
-                        contentDescription = said
-                        val pad = dp(activity, 10)
-                        setPadding(pad, pad / 2, pad, pad / 2)
-                        setOnClickListener { then() }
-                    },
-                )
-            }
+            if (row) addView(chevron("›", R.string.page_after, 1), LinearLayout.LayoutParams(dp(activity, 28), full))
+            setOnClickListener { activity.openOptionsMenu() }
         }
-        bar.customView.layoutParams = android.app.ActionBar.LayoutParams(
-            android.app.ActionBar.LayoutParams.MATCH_PARENT, android.app.ActionBar.LayoutParams.WRAP_CONTENT,
-        )
+        bar.customView.layoutParams = android.app.ActionBar.LayoutParams(full, full)
+        (bar.customView.parent as? android.widget.Toolbar)?.setContentInsetsRelative(dp(activity, 6), 0)
     }
 }

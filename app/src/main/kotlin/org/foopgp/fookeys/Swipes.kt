@@ -14,8 +14,9 @@ import android.widget.TextView
 /**
  * Moving between pages with a finger, as foodjis and foomms do.
  *
- * Every page but the Nitrokey one is left by the top: the head pulled down goes back
- * to where it was opened from. The configuration, what the application is
+ * The three pages of the menu are a row, a ring walked left and right (see
+ * [Menus]). Every page but the Nitrokey one is also left by the top: the head
+ * pulled down goes back to where it was opened from. The configuration, what the application is
  * and what changed are a column, a ring walked downwards only: the foot
  * pushed up -- or the line pinned there pressed -- goes to the page under.
  *
@@ -31,6 +32,7 @@ object Swipes {
     class Watcher internal constructor(private val activity: Activity) {
         private var fired = false
         private var fromTop = false
+        private var onSwitch = false
         private val density = activity.resources.displayMetrics.density
 
         private val detector = GestureDetector(
@@ -39,6 +41,7 @@ object Swipes {
                 override fun onDown(e: MotionEvent): Boolean {
                     // Where it started decides: a flick up a long page arrives at its top, and must not throw one out.
                     fromTop = e.rawY < contentTop() || nothingAbove(activity)
+                    onSwitch = onSwitch(activity.window.decorView, e.rawX.toInt(), e.rawY.toInt())
                     return true
                 }
 
@@ -54,6 +57,10 @@ object Swipes {
                     }
                     if (dy < -travel && -dy > 2 * Math.abs(dx) && vy < -speed && below(activity) != null && nothingBelow(activity)) {
                         fired = down(activity)
+                        return fired
+                    }
+                    if (!onSwitch && Math.abs(dx) > travel && Math.abs(dx) > 2 * Math.abs(dy) && Math.abs(vx) > speed) {
+                        fired = Menus.step(activity, if (dx < 0) 1 else -1)
                         return fired
                     }
                     return false
@@ -139,6 +146,14 @@ object Swipes {
     fun nothingAbove(activity: Activity): Boolean = !scrolls(activity.window.decorView, -1)
 
     private fun nothingBelow(activity: Activity): Boolean = !scrolls(activity.window.decorView, 1)
+
+    /** Whether the finger came down on a switch, whose sideways drag is its own. */
+    private fun onSwitch(view: View, x: Int, y: Int): Boolean = when {
+        view.visibility != View.VISIBLE -> false
+        view is android.widget.Switch -> android.graphics.Rect().let { view.getGlobalVisibleRect(it) && it.contains(x, y) }
+        view is ViewGroup -> (0 until view.childCount).any { onSwitch(view.getChildAt(it), x, y) }
+        else -> false
+    }
 
     private fun scrolls(view: View, way: Int): Boolean = when {
         (view is android.widget.ScrollView || view is android.widget.AbsListView) && view.canScrollVertically(way) -> true
