@@ -58,7 +58,7 @@ class AboutActivity : Activity() {
         column.addView(paragraph(getString(R.string.about_source)))
         column.addView(Look.button(this, getString(R.string.about_licence_gnu)) { open("https://www.gnu.org/licenses/gpl-3.0.html#license-text") })
 
-        // The store asks for a privacy policy reachable from the application: it is the application's own page, in its language.
+        // The store asks for a privacy policy reachable from the application: the one it shares with fooprint, in its language.
         column.addView(heading(R.string.about_privacy))
         column.addView(paragraph(getString(R.string.about_privacy_body)))
         column.addView(Look.button(this, getString(R.string.about_privacy_open)) { open(privacyPage()) })
@@ -73,7 +73,7 @@ class AboutActivity : Activity() {
     /** The site serves English at its root and every other language under its own tag. */
     private fun privacyPage(): String {
         val tag = getString(R.string.language_tag)
-        return "https://foodjis.foopgp.org" + (if (tag == "en") "" else "/$tag") + "/fookeys/"
+        return "https://foodjis.foopgp.org" + (if (tag == "en") "" else "/$tag") + "/privacy/"
     }
 
     /** The firmware's licensing notice, as Nitrokey ships it beside the firmware. */
